@@ -3,8 +3,8 @@
     "url": "https://orkunkinay.github.io",
     "title": "Orkun Kınay",
     "role": "Research Engineer / ML Engineer",
-    "statement": "Language models, inference systems and agentic systems, and the experiments and software that connect them.",
-    "description": "Research Engineer / ML Engineer working on language models, inference systems, agentic systems and ML systems."
+    "statement": "I build tools for living with AI systems: sharing a machine with an agent, staying in the loop with it, and knowing what it costs. The technology is the instrument. The questions are about attention, trust and money.",
+    "description": "Orkun Kınay builds tools for living with AI systems: sharing a browser with an agent, staying in the loop with it, and knowing what it costs."
   },
   "links": [
     {
@@ -33,24 +33,24 @@
   },
   "interests": [
     {
-      "label": "Diffusion language model decoding",
-      "tag": "language-models"
+      "label": "Making the cost of intelligence legible before it is spent",
+      "tag": "cost-of-intelligence"
+    },
+    {
+      "label": "Human attention as the scarce resource in agentic work",
+      "tag": "attention"
     },
     {
       "label": "Workload-aware LLM inference",
       "tag": "inference"
     },
     {
-      "label": "Evaluating agentic systems",
-      "tag": "agents"
+      "label": "Diffusion language model decoding",
+      "tag": "language-models"
     },
     {
-      "label": "Harness engineering and recursive improvement",
+      "label": "Evaluating agentic systems, failures included",
       "tag": "agents"
-    },
-    {
-      "label": "Provider abstraction in AI systems",
-      "tag": "systems"
     },
     {
       "label": "Lessons from real ML experiments",
@@ -60,17 +60,198 @@
   "entries": [
     {
       "collection": "projects",
+      "slug": "agentlane",
+      "title": "AgentLane",
+      "kind": "open-source",
+      "year": 2026,
+      "status": "published",
+      "featured": true,
+      "headline": "Why should delegating to an AI agent mean surrendering my own browser?",
+      "summary": "AgentLane gives an agent its own lane inside your logged-in Chrome, so you keep working while it does. Tested on macOS, with the failures written down.",
+      "stat": "Chrome Web Store · v0.1.1",
+      "tags": [
+        "agents",
+        "human-ai",
+        "attention"
+      ],
+      "links": {
+        "code": "https://github.com/orkunkinay/AgentLane",
+        "demo": "https://orkunkinay.github.io/AgentLane/",
+        "store": "https://chromewebstore.google.com/detail/agentlane/mpiigaljakpfmmihkahppdaaccmpgmmk"
+      }
+    },
+    {
+      "collection": "projects",
+      "slug": "pigeon",
+      "title": "Pigeon",
+      "kind": "open-source",
+      "year": 2026,
+      "status": "published",
+      "featured": true,
+      "headline": "What if a coding agent could tap me on the shoulder, and I could answer from anywhere?",
+      "summary": "Pigeon connects a running Codex session to Slack so you can steer and approve without returning to the terminal. A working preview for macOS.",
+      "stat": "Working preview · macOS",
+      "tags": [
+        "agents",
+        "human-ai",
+        "attention"
+      ],
+      "links": {
+        "code": "https://github.com/orkunkinay/pigeon",
+        "demo": "https://orkunkinay.github.io/pigeon/"
+      }
+    },
+    {
+      "collection": "projects",
+      "slug": "frugal",
+      "title": "Frugal",
+      "kind": "open-source",
+      "year": 2026,
+      "status": "published",
+      "featured": true,
+      "headline": "Cost is a property of the code. Why do we only learn it from the invoice?",
+      "summary": "An agent skill that maps code to billable resources, models what changes with traffic and gates spending first. Built around a real overage on a real site.",
+      "stat": "Ambleout: 93.6% of origin bytes from three routes",
+      "tags": [
+        "cost-of-intelligence",
+        "agents",
+        "systems"
+      ],
+      "links": {
+        "code": "https://github.com/orkunkinay/frugal",
+        "demo": "https://orkunkinay.github.io/frugal/"
+      }
+    },
+    {
+      "collection": "projects",
+      "slug": "openai-cost-calculator",
+      "title": "OpenAI Cost Calculator",
+      "kind": "open-source",
+      "year": 2025,
+      "status": "published",
+      "featured": true,
+      "summary": "The same Claude response costs $3.00 or $6.60 depending on who bills it. A Python library that prices LLM calls across 13 providers, shows its assumptions and refuses to guess.",
+      "stat": "26k PyPI downloads in six months",
+      "tags": [
+        "cost-of-intelligence",
+        "open-source",
+        "language-models"
+      ],
+      "links": {
+        "code": "https://github.com/orkunkinay/openai_cost_calculator",
+        "pypi": "https://pypi.org/project/openai-cost-calculator/",
+        "demo": "https://orkunkinay.github.io/openai_cost_calculator/"
+      },
+      "headline": "How hard can it be to multiply tokens by a price?"
+    },
+    {
+      "collection": "projects",
+      "slug": "garden-finance",
+      "title": "Garden Finance",
+      "kind": "product",
+      "year": 2025,
+      "status": "published",
+      "featured": true,
+      "summary": "A garden that lets people experience financial concepts first and learn the terminology afterwards. Optiver Challenge winner at AdaHack 2025.",
+      "tags": [
+        "financial-inclusion",
+        "education",
+        "sustainability"
+      ],
+      "links": {
+        "devpost": "https://devpost.com/software/garden-finance"
+      },
+      "feature": true,
+      "stat": "Optiver Challenge winner · AdaHack 2025",
+      "image": {
+        "src": "/assets/img/garden-finance/garden-path.jpg",
+        "alt": "A low-poly garden with a central fountain and flowers that stand for investments"
+      },
+      "headline": "Can financial literacy grow like a garden?"
+    },
+    {
+      "collection": "projects",
+      "slug": "promptdeck",
+      "title": "PromptDeck",
+      "kind": "open-source",
+      "year": 2026,
+      "status": "published",
+      "featured": false,
+      "headline": "Is a good prompt something you write, or something you own?",
+      "summary": "A local-first prompt library that follows you across the browser, the terminal and the editor. No account, no cloud.",
+      "stat": "Chrome Web Store",
+      "tags": [
+        "human-ai",
+        "open-source"
+      ],
+      "links": {
+        "code": "https://github.com/orkunkinay/PromptDeck",
+        "demo": "https://orkunkinay.github.io/PromptDeck/",
+        "store": "https://chromewebstore.google.com/detail/promptdeck/ibhheacppbbekiihiabfmplinfopcind"
+      }
+    },
+    {
+      "collection": "projects",
       "slug": "vendra",
       "title": "Vendra",
       "kind": "product",
       "year": null,
       "status": "placeholder",
-      "featured": true,
+      "featured": false,
       "feature": true,
       "summary": "Agentic procurement intelligence system.",
       "tags": [
         "agents",
         "language-models"
+      ],
+      "links": {}
+    },
+    {
+      "collection": "projects",
+      "slug": "speculative-decoding-routing",
+      "title": "Learning to Route Speculative Decoding Under Workload and Traffic Regimes",
+      "kind": "systems",
+      "year": null,
+      "status": "placeholder",
+      "featured": false,
+      "feature": true,
+      "summary": "Workload-aware routing for speculative decoding in LLM serving, built around vLLM.",
+      "tags": [
+        "inference",
+        "ml-systems",
+        "language-models"
+      ],
+      "links": {}
+    },
+    {
+      "collection": "projects",
+      "slug": "procurement-workflow-atlas",
+      "title": "Vendra Procurement Workflow Atlas",
+      "kind": "product",
+      "year": null,
+      "status": "placeholder",
+      "featured": false,
+      "summary": "Git-native procurement workflow visualizer and capability-frontier tool.",
+      "tags": [
+        "agents",
+        "systems"
+      ],
+      "links": {}
+    },
+    {
+      "collection": "projects",
+      "slug": "palimpsest",
+      "title": "Palimpsest",
+      "kind": "systems",
+      "year": null,
+      "status": "placeholder",
+      "featured": false,
+      "feature": true,
+      "summary": "Local-first AI knowledge system with structured claims, provenance, contradiction detection, semantic search and MCP-compatible access.",
+      "tags": [
+        "language-models",
+        "agents",
+        "systems"
       ],
       "links": {}
     },
@@ -112,95 +293,6 @@
         "research"
       ],
       "links": {}
-    },
-    {
-      "collection": "projects",
-      "slug": "speculative-decoding-routing",
-      "title": "Learning to Route Speculative Decoding Under Workload and Traffic Regimes",
-      "kind": "systems",
-      "year": null,
-      "status": "placeholder",
-      "featured": true,
-      "feature": true,
-      "summary": "Workload-aware routing for speculative decoding in LLM serving, built around vLLM.",
-      "tags": [
-        "inference",
-        "ml-systems",
-        "language-models"
-      ],
-      "links": {}
-    },
-    {
-      "collection": "projects",
-      "slug": "openai-cost-calculator",
-      "title": "OpenAI Cost Calculator",
-      "kind": "open-source",
-      "year": null,
-      "status": "placeholder",
-      "featured": true,
-      "summary": "Open-source Python library.",
-      "stat": "45k+ PyPI downloads (Oct 2026)",
-      "tags": [
-        "open-source",
-        "language-models"
-      ],
-      "links": {}
-    },
-    {
-      "collection": "projects",
-      "slug": "procurement-workflow-atlas",
-      "title": "Vendra Procurement Workflow Atlas",
-      "kind": "product",
-      "year": null,
-      "status": "placeholder",
-      "featured": false,
-      "summary": "Git-native procurement workflow visualizer and capability-frontier tool.",
-      "tags": [
-        "agents",
-        "systems"
-      ],
-      "links": {}
-    },
-    {
-      "collection": "projects",
-      "slug": "palimpsest",
-      "title": "Palimpsest",
-      "kind": "systems",
-      "year": null,
-      "status": "placeholder",
-      "featured": false,
-      "feature": true,
-      "summary": "Local-first AI knowledge system with structured claims, provenance, contradiction detection, semantic search and MCP-compatible access.",
-      "tags": [
-        "language-models",
-        "agents",
-        "systems"
-      ],
-      "links": {}
-    },
-    {
-      "collection": "projects",
-      "slug": "garden-finance",
-      "title": "Garden Finance",
-      "kind": "product",
-      "year": 2025,
-      "status": "published",
-      "featured": false,
-      "summary": "A garden that lets people experience financial concepts first and learn the terminology afterwards. Optiver Challenge winner at AdaHack 2025.",
-      "tags": [
-        "financial-inclusion",
-        "education",
-        "sustainability"
-      ],
-      "links": {
-        "devpost": "https://devpost.com/software/garden-finance"
-      },
-      "feature": true,
-      "stat": "Optiver Challenge winner · AdaHack 2025",
-      "image": {
-        "src": "/assets/img/garden-finance/garden-path.jpg",
-        "alt": "A low-poly garden with a central fountain and flowers that stand for investments"
-      }
     },
     {
       "collection": "research",
