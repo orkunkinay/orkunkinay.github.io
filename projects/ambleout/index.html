@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AmbleOut: an agent-led index that asks first · Orkun Kınay</title>
+  <meta name="description" content="AmbleOut indexes Edinburgh’s social life by reading what organisers already publish, using an agent that respects robots.txt, logs what it is refused, and improves how it discovers sources under review.">
+  <link rel="canonical" href="https://orkunkinay.github.io/projects/ambleout/">
+  <meta name="theme-color" content="#f6f4ee">
+  <meta property="og:site_name" content="Orkun Kınay">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="AmbleOut: an agent-led index that asks first">
+  <meta property="og:description" content="AmbleOut indexes Edinburgh’s social life by reading what organisers already publish, using an agent that respects robots.txt, logs what it is refused, and improves how it discovers sources under review.">
+  <meta property="og:url" content="https://orkunkinay.github.io/projects/ambleout/">
+  <meta property="og:image" content="https://orkunkinay.github.io/assets/img/og-default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="Orkun Kınay" href="/feed.xml">
+  <script src="/assets/js/theme.js"></script>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script type="module" src="/assets/js/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header"><noscript><div class="wrap"><a href="/">Orkun Kınay</a> · <a href="/archive/">Archive</a></div></noscript></header>
+  <main id="main" class="entry-page" data-entry="projects/ambleout" tabindex="-1">
+    <div class="wrap">
+      <header class="page-head">
+        <p class="breadcrumb"><a href="/projects/">Projects</a> / AmbleOut</p>
+        <h1>AmbleOut</h1>
+        <p class="lede">What if a city’s social life were indexed by reading what organisers already publish, instead of asking them to list it again?</p>
+        <p class="question">Can an agent do the legwork of discovery without taking what it was not offered?</p>
+      </header>
+      <div class="entry-meta" data-slot="meta"></div>
+      <div class="entry-layout">
+        <div data-toc-source>
+
+          <section class="entry-section" id="observation">
+            <h2>What I noticed</h2>
+            <div class="entry-section__body prose prose--wide">
+              <p>Most of what happens in a city is not on the big listing sites. A book club in a bookshop, a language exchange, a free lunchtime concert at a library, a quiz in a pub. Each is announced on its organiser’s own page, in its own format, and nowhere else. Finding them means visiting dozens of sites, which is a job nobody does for a free Thursday evening.</p>
+              <p>AmbleOut is an index of Edinburgh’s social life that does that job. An agent finds and reads those pages every day, and visitors are sent back to the organiser to book or join. There are no visitor accounts, no feeds and no messaging, and it does not sell tickets.</p>
+            </div>
+          </section>
+
+          <section class="entry-section" id="different">
+            <h2>How it differs</h2>
+            <div class="entry-section__body prose prose--wide">
+              <p class="chain-note">The left column describes the common marketplace model in general, not any one company.</p>
+              <div class="versus" role="table" aria-label="Typical event marketplace compared with AmbleOut">
+                <div class="versus__row versus__row--head" role="row"><span role="columnheader"></span><span role="columnheader">Typical marketplace</span><span role="columnheader">AmbleOut</span></div>
+                <div class="versus__row" role="row"><span role="rowheader">Who lists the event</span><span role="cell">The organiser, on the platform</span><span role="cell">An agent reads the organiser’s own calendar or page</span></div>
+                <div class="versus__row" role="row"><span role="rowheader">Where you book</span><span role="cell">Usually through the platform</span><span role="cell">On the organiser’s own page. AmbleOut sends you there.</span></div>
+                <div class="versus__row" role="row"><span role="rowheader">What you give up</span><span role="cell">Typically an account</span><span role="cell">Nothing: no visitor accounts, feeds or messaging</span></div>
+                <div class="versus__row" role="row"><span role="rowheader">Who is in the index</span><span role="cell">Organisers who chose to list</span><span role="cell">Organisers who only publish on their own page</span></div>
+                <div class="versus__row" role="row"><span role="rowheader">When the agent is told no</span><span role="cell">Not applicable</span><span role="cell">It stops, and the refusal is recorded</span></div>
+              </div>
+              <p>The economic point is about who pays the cost of being discoverable. In a marketplace the organiser pays it, in effort or fees, so small organisers are often absent. Here the cost moves to the index: an agent bears the cost of reading many small pages. That is only cheap because it is automated, and it is only acceptable if the automation behaves as a good guest.</p>
+            </div>
+          </section>
+
+          <section class="entry-section" id="guest">
+            <h2>Agent-led, and on a leash</h2>
+            <div class="entry-section__body prose prose--wide">
+              <p>The agent does the research each morning: it checks source health, investigates candidate sources and proposes events. It does not get to decide what is true, or what it may touch. Below are real outcomes from AmbleOut’s source registry. Choose one to see how far it got.</p>
+              <figure data-demo="sources"></figure>
+              <noscript><p class="notice">The demo shows how far eight real sources got through five gates. In short: robots.txt refusals and platform terms stop the agent, a low yield defers a source, and a source that passes still has its events reviewed.</p></noscript>
+              <ul>
+                <li><strong>Robots first.</strong> The fetcher honours robots.txt for its own name or <code>*</code>, using the longest matching rule, and treats a 5xx or unreachable file as a no. It sends an identifying User-Agent, conditional requests and per-host pacing.</li>
+                <li><strong>No keys to the database.</strong> The agent works through a scoped, audited tool API. It cannot run SQL or code, and website content never changes how a connector runs.</li>
+                <li><strong>Evidence or nothing.</strong> A proposed event is rejected unless the cited page actually mentions it. Proposals go to review by default, retiring a source always needs a human, and fetched text is treated as untrusted data.</li>
+                <li><strong>Facts only.</strong> Titles, dates, venues and booking links. Promotional prose and source artwork are discarded, and photographs need their own licence.</li>
+                <li><strong>No workarounds.</strong> In its browser lane the agent stops at a login wall, a CAPTCHA, a two-factor prompt or any form.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="entry-section" id="discovery">
+            <h2>Source discovery that improves itself</h2>
+            <div class="entry-section__body prose prose--wide">
+              <p>Finding events is only half the job. The harder question is finding <em>sources</em>: which organisers exist, and how to read each one. Each day the system audits where it is thin, using a grid of 23 neighbourhoods by 20 categories. It turns the gaps into research tasks, sends the agent after them, and measures what each source actually adds.</p>
+              <p>I use <strong>recursive self-improvement</strong> in a deliberately narrow sense: the discovery process proposes and tests improvements to its own collection abilities, and a gate decides whether it may use them. For example, the agent wrote a parser for one source, and server-side checks tested it before it counted. The design then compares three strategies against the same independently validated sample.</p>
+              <figure data-demo="strategies"></figure>
+              <noscript><p class="notice">Three strategies are compared: fixed sources, adaptive discovery that follows one reviewed link, and recursive improvement that adopts independently approved new capabilities.</p></noscript>
+              <p>What has and has not been shown is the important part, so it is stated plainly in the next section.</p>
+            </div>
+          </section>
+
+          <section class="entry-section" id="evidence">
+            <h2>Evidence</h2>
+            <div class="entry-section__body prose prose--wide">
+              <ul>
+                <li><strong>A registry that grew.</strong> On 25 November the registry held 258 sources, 26 active, up from 158 and 21. Of the extra 100 entries, 99 are reviewed research records and one was created by the agent during a run. They are not 100 integrations.</li>
+                <li><strong>An agent that found its own bugs.</strong> In real runs it activated new sources and reported three bugs in AmbleOut’s own code, all since fixed with tests.</li>
+                <li><strong>An independent audit that was not flattering.</strong> On a small frozen community sample, none of seven independently found events matched exactly (recall 0 of 7), while all six sampled catalogue entries checked out (precision 6 of 6). The protected score for that scope was 51.46 out of 100. Afterwards five of those seven were added.</li>
+                <li><strong>A measured pair.</strong> On one museum source, fixed collection used two requests (3.5 s) and published the exhibition. Adaptive collection followed one observed link, used four requests (9.4 s) and also published a timed audio-described visit.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="entry-section" id="limits">
+            <h2>What this does not show</h2>
+            <div class="entry-section__body prose prose--wide">
+              <ul>
+                <li>There is no evidence that AmbleOut knows more events than the conventional platforms. An independent, novelty-biased comparison found most sampled events missing (15 of 19 samples), and that sample says nothing about citywide recall.</li>
+                <li><strong>The recursive arm has not had a live result.</strong> Its gates and recovery have been verified on synthetic fixtures. The three-way trial has not been run on real sources, so I cannot yet say recursion beats adaptive discovery.</li>
+                <li>Saturation has not been shown: later research passes still found many new leads, and the unknown size of the city means no completeness percentage is claimed.</li>
+                <li>Blind spots are real: restricted social platforms, posters and newsletters, and private or offline announcements cannot legitimately be indexed.</li>
+                <li>Cost per event is unknown. Model, search and browser use are not fully metered.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="entry-section" id="reading">
+            <h2>Why it might matter</h2>
+            <div class="entry-section__body prose prose--wide">
+              <p class="chain-note">Editorial reading.</p>
+              <p><strong>Agents will be visitors too.</strong> Whatever an agent-led index does to other people’s sites is done to AmbleOut’s too. AmbleOut’s own overage in <a href="/projects/frugal/">Frugal</a> came largely from automated visitors. A system that reads the web at scale has to decide what kind of visitor it is. This one records its refusals, keeps its pace and stops at the door.</p>
+              <p><strong>Authority is the real design problem.</strong> An agent that finds sources is easy to build. An agent that may only propose, whose evidence is checked by the server and whose new abilities need a second signature is slower, and that slowness is the point.</p>
+            </div>
+          </section>
+
+          <section class="entry-section" id="open">
+            <h2>Still open</h2>
+            <div class="entry-section__body prose prose--wide">
+              <ul>
+                <li>Does a recursive arm find sources faster than adaptive discovery, per unit of budget and review?</li>
+                <li>Can an index be useful and polite at once, when the best sources are the ones that say no?</li>
+                <li>When automated visitors bear no cost and impose some, who should carry it?</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="entry-section" id="ecosystem">
+            <h2>Role in the ecosystem</h2>
+            <div class="entry-section__body prose prose--wide" data-slot="ecosystem"></div>
+          </section>
+
+        </div>
+        <nav class="toc" data-toc aria-label="Contents"></nav>
+      </div>
+      <nav class="pager" data-slot="pager" aria-label="More projects"></nav>
+    </div>
+  </main>
+  <footer class="site-footer" id="site-footer"></footer>
+</body>
+</html>

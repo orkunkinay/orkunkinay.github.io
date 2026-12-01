@@ -126,7 +126,7 @@ function check() {
   for (const e of eco.edges) {
     if (!nodeIds.has(e.from) || !nodeIds.has(e.to)) problems.push(`ecosystem: edge ${e.from} -> ${e.to} uses an unknown node`);
     if (!eco.kinds[e.kind]) problems.push(`ecosystem: edge ${e.from} -> ${e.to} has unknown kind ${e.kind}`);
-    if (e.kind === 'documented' && !e.href) problems.push(`ecosystem: documented edge ${e.from} -> ${e.to} must cite a source href`);
+    if (e.kind === 'documented' && !e.href && !e.private) problems.push(`ecosystem: documented edge ${e.from} -> ${e.to} must cite a source href`);
   }
   for (const l of eco.loops) if (l.steps.length !== eco.stages.length) problems.push(`ecosystem: loop ${l.id} must have ${eco.stages.length} steps`);
 

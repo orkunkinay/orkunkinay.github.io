@@ -280,7 +280,72 @@ function unmasking(el) {
   $('[data-k]', el).addEventListener('input', run); $('[data-run]', el).addEventListener('click', run); run();
 }
 
-const DEMOS = { agentlane, pigeon, frugal, calculator, promptdeck, unmasking };
+
+/* ---- AmbleOut: how far did each real source get? -------------------------------------------- */
+function sources(el) {
+  const GATES = ['robots.txt', 'Terms and login walls', 'Machine-readable events', 'Test extraction', 'Human review'];
+  /* stop = index of the gate that ended it; null = passed every gate. All outcomes are from AmbleOut's own source registry and research notes. */
+  const S = [
+    { n: 'Edinburgh Leisure', v: 'Declined', stop: 0, t: 'The WordPress events API was refused by robots.txt. The agent respected that and did not retry.' },
+    { n: 'Students’ association', v: 'Declined', stop: 0, t: 'robots.txt disallows the whole site, so the source is recorded as excluded, not crawled.' },
+    { n: 'Eventbrite search pages', v: 'Declined', stop: 1, t: 'Not crawled: its terms of use. The documented route is the official API with an organisation token.' },
+    { n: 'Meetup search pages', v: 'Declined', stop: 1, t: 'Not crawled. Public per-group calendar feeds may be used once specific groups are identified.' },
+    { n: 'Facebook and Instagram', v: 'Declined', stop: 1, t: 'Could not be inspected. No login wall, rate restriction or private group was bypassed.' },
+    { n: 'A quiz-night site', v: 'Deferred', stop: 3, t: 'The tested endpoint gave only one upcoming event, below the two required. Proposed for review, not activated.' },
+    { n: 'A community centre', v: 'Used, narrowed', stop: null, t: 'Activated through its WordPress events API. The agent chose a “featured only” filter so private room bookings were not imported.' },
+    { n: 'A language exchange', v: 'Used, reviewed', stop: null, t: 'The agent wrote a selector parser and the server validated it. Its events start at confidence 0.75, so they are reviewed until an editor raises it.' },
+  ];
+  frame(el, {
+    kind: 'Measured', title: 'Eight real sources, five gates',
+    body: `<div class="gt"><ol class="gt__track" aria-label="Gates" data-track>${GATES.map((g, i) => `<li data-g="${i}"><i></i><span>${g}</span></li>`).join('')}</ol>
+      <ul class="gt__list" role="list">${S.map((x, i) => `<li><button type="button" data-i="${i}" aria-pressed="${i === 0}"><span class="gt__n">${x.n}</span><span class="gt__v gt__v--${x.stop === null ? 'used' : x.stop === 3 ? 'defer' : 'no'}">${x.v}</span></button></li>`).join('')}</ul>
+      <div class="gt__detail"><p class="gt__text" data-text aria-live="polite"></p></div></div>`,
+    caption: 'Outcomes are taken from AmbleOut’s own source registry and research notes, with some organisers anonymised. “Declined” means the agent stopped and the refusal was recorded. A source that passes still has its events reviewed. The generic investigation is limited to six requests and three same-origin pages, and never activates a source by itself.',
+    alt: 'Eight sources and how far each got. Edinburgh Leisure and a students’ association were stopped by robots.txt. Eventbrite and Meetup search pages and Facebook and Instagram were stopped by terms or login walls. A quiz site was deferred for low yield. A community centre and a language exchange were used, the first narrowed to avoid private bookings, the second with events held for review.',
+  });
+  const items = $$('.gt__track li', el); const text = $('[data-text]', el);
+  const show = (i) => {
+    const x = S[i];
+    $$('.gt__list button', el).forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.i === i)));
+    items.forEach((li, g) => { li.className = x.stop === null ? 'is-pass' : g < x.stop ? 'is-pass' : g === x.stop ? 'is-stop' : 'is-skip'; });
+    text.textContent = x.t;
+  };
+  el.addEventListener('click', (ev) => { const b = ev.target.closest('.gt__list button'); if (b) show(+b.dataset.i); });
+  show(0);
+}
+
+/* ---- AmbleOut: three ways to discover sources ------------------------------------------------ */
+function strategies(el) {
+  const T = {
+    fixed: { tag: 'Measured', steps: ['Read the two registered routes', 'Publish what they contain'], stats: [['Requests', '2'], ['Time', '3.5 s'], ['Published', 'the exhibition']], note: 'One museum source, one paired run. The fixed strategy reads exactly the routes it was given.' },
+    adaptive: { tag: 'Measured', steps: ['Read the two registered routes', 'Follow one link seen on a first-party page', 'Only if the target is already reviewed and in the pool', 'Publish what they contain'], stats: [['Requests', '4'], ['Time', '9.4 s'], ['Published', 'the exhibition and a timed audio-described visit']], note: 'The same source and the same caps. It spent more to find one more event, and it cannot activate a new source on its own.' },
+    recursive: { tag: 'No live result', steps: ['An agent proposes a new way to read a source', 'It is tested on fixtures', 'An independent reviewer approves the exact source, connector and version', 'Only then can the next run use it', 'If approval is withdrawn, the run stops and queued work is cancelled'], stats: [['Requests', '–'], ['Time', '–'], ['Published', 'not measured']], note: 'The gates and recovery are verified on synthetic fixtures. The three-way trial has not been run on real sources, so there is no result to show.' },
+  };
+  frame(el, {
+    kind: 'Illustration', title: 'Fixed, adaptive and recursive discovery',
+    controls: seg([['fixed', 'Fixed sources'], ['adaptive', 'Adaptive'], ['recursive', 'Recursive']], 'Strategy'),
+    body: `<div class="st"><ol class="st__steps" data-steps></ol><dl class="readout" data-stats></dl><p class="demo__note" data-note></p></div>`,
+    caption: 'The two measured figures are from one pair of runs on a single museum source, with the same starting data, caps and time limit. They are one data point, not a comparison of strategies. The recursive arm is the design under test, shown as a mechanism only. In the repository these are three arms compared against one independently validated sample.',
+    alt: 'Fixed collection used two requests and 3.5 seconds and published the exhibition. Adaptive collection followed one reviewed link, used four requests and 9.4 seconds, and also published a timed audio-described visit. The recursive arm adopts independently approved new capabilities; it has no live result yet.',
+  });
+  const steps = $('[data-steps]', el); const stats = $('[data-stats]', el); const note = $('[data-note]', el); const kind = $('.demo__kind', el);
+  let timer; let cur = 'fixed';
+  const paint = () => {
+    const t = T[cur]; clearInterval(timer);
+    kind.textContent = t.tag; kind.className = `demo__kind demo__kind--${t.tag === 'Measured' ? 'measured' : 'illustration'}`;
+    steps.innerHTML = t.steps.map((s, i) => `<li class="${cur === 'recursive' && i === 2 ? 'is-gate' : ''}">${s}</li>`).join('');
+    stats.innerHTML = t.stats.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+    note.textContent = t.note;
+    const lis = $$('li', steps);
+    const on = (n) => lis.forEach((li, i) => li.classList.toggle('is-on', i <= n));
+    if (reduced()) return on(lis.length);
+    let n = -1; timer = setInterval(() => { n = (n + 1) % (lis.length + 2); on(n); }, 900);
+  };
+  wireSeg(el, (v, g) => { if (!g.closest('.demo__bar')) return; cur = v; paint(); });
+  paint();
+}
+
+const DEMOS = { agentlane, pigeon, frugal, calculator, promptdeck, unmasking, sources, strategies };
 
 export function initDemos() {
   const els = $$('[data-demo]'); if (!els.length) return;

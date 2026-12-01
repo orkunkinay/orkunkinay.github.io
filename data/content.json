@@ -103,6 +103,24 @@
     },
     {
       "collection": "projects",
+      "slug": "ambleout",
+      "title": "AmbleOut",
+      "kind": "product",
+      "year": 2026,
+      "status": "published",
+      "featured": true,
+      "headline": "What if a city’s social life were indexed by reading what organisers already publish?",
+      "summary": "An agent-led index of Edinburgh’s social life. It respects robots.txt, records what it is refused, and improves how it discovers sources under review.",
+      "stat": "Edinburgh · agent-led · no visitor accounts",
+      "tags": [
+        "agents",
+        "information-access",
+        "attention"
+      ],
+      "links": {}
+    },
+    {
+      "collection": "projects",
       "slug": "frugal",
       "title": "Frugal",
       "kind": "open-source",

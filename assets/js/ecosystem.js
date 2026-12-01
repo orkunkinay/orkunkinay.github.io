@@ -36,7 +36,7 @@ function relationItem(eco, data, nodes, r, { button = false } = {}) {
   const name = button
     ? `<button type="button" class="rel-go" data-select="${r.other}">${esc(o.title)}</button>`
     : (o.href ? `<a href="${esc(o.href)}">${esc(o.title)}</a>` : esc(o.title));
-  const src = r.source ? ` <span class="rel-src">Source: <a href="${esc(r.href)}">${esc(r.source)}</a></span>` : '';
+  const src = r.source ? ` <span class="rel-src">Source: ${r.href ? `<a href="${esc(r.href)}">${esc(r.source)}</a>` : esc(r.source)}</span>` : '';
   return `<li>${kindBadge(eco, r.kind)} <strong>${name}</strong> <span class="rel-short">· ${esc(r.short)}</span><br><span class="rel-flow">${esc(r.flow)}</span>${src}</li>`;
 }
 
