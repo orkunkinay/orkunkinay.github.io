@@ -30,10 +30,10 @@ export function mountShell() {
   if (header) {
     header.innerHTML = `<div class="wrap site-header__inner">
       <a class="wordmark" href="/" aria-label="Orkun Kınay, home">Orkun Kınay</a>
+      <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Dark mode"><span class="theme-toggle__icon" aria-hidden="true"></span><span class="theme-toggle__label">Dark</span></button>
       <nav class="nav" aria-label="Main">
         ${NAV.map((n) => navLink(n)).join('')}
         ${navLink(['Search', '/search/'], '<kbd aria-hidden="true">/</kbd>')}
-        <button class="theme-toggle" type="button" aria-pressed="false"><span class="theme-toggle__icon" aria-hidden="true"></span>Dark</button>
       </nav>
     </div>`;
 
