@@ -1,1 +1,291 @@
-export function initDemos() {}
+/* Small, honest demonstrations. Each one is labelled either "Measured" (numbers from a repository's
+   own evidence) or "Illustration" (a mechanism drawn to be understood, with no data claim).
+   No libraries: DOM, CSS and a few timers. Each starts only when it scrolls into view. */
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const usd = (n) => (n < 1 ? `$${n.toFixed(4).replace(/0+$/, '').replace(/\.$/, '')}` : `$${n.toFixed(2)}`);
+const num = (n) => Math.round(n).toLocaleString('en-GB');
+
+function frame(el, { kind, title, controls = '', body, caption, alt }) {
+  el.classList.add('demo');
+  el.innerHTML = `
+    <div class="demo__head"><span class="demo__kind demo__kind--${kind.toLowerCase()}">${kind}</span><h3>${title}</h3></div>
+    ${controls ? `<div class="demo__bar">${controls}</div>` : ''}
+    <div class="demo__body">${body}</div>
+    <figcaption class="demo__caption">${caption}</figcaption>
+    <p class="visually-hidden">${alt}</p>`;
+}
+
+const seg = (items, name) => `<div class="seg" role="group" aria-label="${name}">${items.map(([v, l], i) => `<button type="button" data-v="${v}" aria-pressed="${i === 0}">${l}</button>`).join('')}</div>`;
+function wireSeg(el, onChange) {
+  el.addEventListener('click', (ev) => {
+    const b = ev.target.closest('.seg button'); if (!b) return;
+    b.parentElement.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    onChange(b.dataset.v, b.parentElement);
+  });
+}
+
+/* ---- AgentLane: one pointer, or two lanes ------------------------------------------------ */
+function agentlane(el) {
+  frame(el, {
+    kind: 'Illustration', title: 'You and an agent, in one browser',
+    controls: `${seg([['shared', 'One shared input'], ['lanes', 'Separate lanes']], 'Setup')}<button type="button" class="linkish" data-play>Pause</button>`,
+    body: `<div class="al">
+      <div class="al-win" data-w="human"><header>Your window</header><p class="al-field" aria-hidden="true"><span data-text></span><i class="al-caret"></i></p><p class="al-state" data-hstate>You are typing</p></div>
+      <div class="al-win" data-w="agent"><header>Agent</header><ol class="al-steps" aria-hidden="true"><li>Open the page</li><li>Search</li><li>Click a result</li><li>Read it</li><li>Close the tab</li></ol><p class="al-state" data-astate>Waiting</p></div>
+    </div>
+    <dl class="readout"><div><dt>Keystrokes you typed</dt><dd data-typed>0</dd></div><div><dt>Lost to the agent</dt><dd data-lost class="is-bad">0</dd></div><div><dt>Agent steps</dt><dd data-steps>0</dd></div></dl>`,
+    caption: 'Illustration, not a recording. In the first setup the agent’s clicks take focus from you, as a shared pointer does. In the second, its input goes to its own window. What is measured: 138 workflow rounds and 2,208 tool calls in 120.7 s without interfering with the person using Chrome (one person, one machine), and one real failure, a Tab key event that moved window focus.',
+    alt: 'An animation of a person typing a sentence while an agent works through five steps. With one shared input, some of the person’s keystrokes are lost each time the agent acts. With separate lanes, none are.',
+  });
+  const TEXT = 'Can we move Thursday’s call to 3pm? Thanks!';
+  let mode = 'shared'; let tick = 0; let typed = 0; let lost = 0; let steps = 0; let idx = 0; let out = []; let timer = null; let playing = !reduced();
+  const t = $('[data-text]', el); const hs = $('[data-hstate]', el); const as = $('[data-astate]', el);
+  const items = $$('.al-steps li', el);
+  const reset = () => { tick = 0; typed = 0; lost = 0; steps = 0; idx = 0; out = []; paint(); };
+  const paint = () => {
+    t.innerHTML = out.map((c) => (c.lost ? '<s class="lost">▯</s>' : c.ch)).join('');
+    $('[data-typed]', el).textContent = typed; $('[data-lost]', el).textContent = lost; $('[data-steps]', el).textContent = steps;
+  };
+  const step = () => {
+    const phase = tick % 26; const acting = phase >= 12 && phase < 22;
+    const stolen = acting && mode === 'shared';
+    if (tick % 4 !== 3) { /* the person types most ticks */
+      if (idx >= TEXT.length) { if (tick % 26 === 25) { out = []; idx = 0; } } else {
+        out.push({ ch: TEXT[idx], lost: stolen }); idx++; typed++; if (stolen) lost++;
+      }
+    }
+    if (phase === 12) { steps++; }
+    items.forEach((li, i) => li.classList.toggle('is-on', acting && i === Math.min(4, Math.floor((phase - 12) / 2))));
+    el.classList.toggle('is-stolen', stolen);
+    hs.textContent = stolen ? 'Focus taken by the agent' : 'You are typing';
+    as.textContent = acting ? 'Working' : 'Waiting';
+    tick++; paint();
+  };
+  const run = () => { clearInterval(timer); if (playing) timer = setInterval(step, 130); $('[data-play]', el).textContent = playing ? 'Pause' : 'Play'; };
+  wireSeg(el, (v, group) => { if (!group.closest('.demo__bar')) return; mode = v; reset(); });
+  $('[data-play]', el).addEventListener('click', () => { playing = !playing; run(); });
+  if (!playing) for (let i = 0; i < 130; i++) step();
+  run();
+}
+
+/* ---- Pigeon: oversight without sitting there --------------------------------------------- */
+function pigeon(el) {
+  const STEPS = ['Read the code', 'Run the tests', 'Run the migration', 'Apply changes', 'Done'];
+  frame(el, {
+    kind: 'Illustration', title: 'An agent that needs a human yes',
+    controls: `${seg([['away', 'Without Pigeon'], ['pigeon', 'With Pigeon']], 'Setup')}<button type="button" class="linkish" data-restart>Restart</button>`,
+    body: `<div class="pg">
+      <ol class="pg-track" aria-label="Agent steps">${STEPS.map((s, i) => `<li data-i="${i}"><span>${s}</span></li>`).join('')}</ol>
+      <div class="pg-wait" aria-hidden="true"><i data-idle></i></div>
+      <div class="pg-phone" aria-live="polite"><p class="pg-phone__title">Slack · Pigeon</p><p data-msg class="pg-msg">Nothing needs you.</p><div class="pg-btns" hidden><button type="button" data-ok>Approve once</button><button type="button" data-no>Deny</button></div></div>
+    </div>
+    <dl class="readout"><div><dt>Agent idle (simulated seconds)</dt><dd data-idlen class="is-bad">0</dd></div><div><dt>Who decided</dt><dd data-who>·</dd></div></dl>`,
+    caption: 'Illustration of the flow Pigeon implements. In the first setup you are away from your desk and the agent waits until you return. In the second, the question reaches your phone, and the agent only proceeds if you say yes. Measured in one real test: about 1.4 s from a Slack message to delivery, and about 8.3 s to the agent’s final reply, which includes the model doing the work. The command shown is a stand-in.',
+    alt: 'An agent works through five steps. At the third it needs approval. Without Pigeon it sits idle until you return to your desk. With Pigeon a message reaches your phone; you can approve once or deny, and the agent continues or stops accordingly.',
+  });
+  let mode = 'away'; let at = 0; let idle = 0; let state = 'run'; let timer; let ticks = 0;
+  const lis = $$('.pg-track li', el); const msg = $('[data-msg]', el); const btns = $('.pg-btns', el);
+  const paint = () => {
+    lis.forEach((li, i) => { li.className = i < at ? 'is-done' : i === at ? (state === 'wait' ? 'is-wait' : state === 'stop' ? 'is-stop' : 'is-run') : ''; });
+    $('[data-idlen]', el).textContent = idle; $('[data-idle]', el).style.width = `${Math.min(100, idle * 4)}%`;
+  };
+  const finish = (who) => { $('[data-who]', el).textContent = who; };
+  const decide = (ok) => {
+    btns.hidden = true;
+    if (ok) { msg.textContent = 'Approved. The agent continues.'; state = 'run'; at = 3; finish('You, from your phone'); } else { msg.textContent = 'Denied. The agent stopped.'; state = 'stop'; finish('You said no'); clearInterval(timer); }
+    paint();
+  };
+  const step = () => {
+    ticks++;
+    if (state === 'run') {
+      if (at < 2 && ticks % 3 === 0) at++;
+      else if (at === 2 && ticks % 3 === 0) { state = 'wait'; if (mode === 'pigeon') { msg.textContent = 'Codex wants to run “npm run migrate”. Approve?'; btns.hidden = false; } else msg.textContent = 'Nothing reaches you. You are away.'; }
+      else if (at === 3 && ticks % 3 === 0) { at = 4; finish($('[data-who]', el).textContent); clearInterval(timer); msg.textContent = 'Finished.'; }
+    } else if (state === 'wait') {
+      idle++; if (mode === 'away' && idle >= 14) { msg.textContent = 'You are back, and approve.'; state = 'run'; at = 3; finish('You, at your desk'); }
+    }
+    paint();
+  };
+  const start = () => { clearInterval(timer); at = 0; idle = 0; ticks = 0; state = 'run'; msg.textContent = 'Nothing needs you.'; btns.hidden = true; $('[data-who]', el).textContent = '·'; paint(); if (!reduced()) timer = setInterval(step, 500); else { for (let i = 0; i < 12; i++) step(); } };
+  wireSeg(el, (v, g) => { if (!g.closest('.demo__bar')) return; mode = v; start(); });
+  $('[data-restart]', el).addEventListener('click', start);
+  $('[data-ok]', el).addEventListener('click', () => decide(true));
+  $('[data-no]', el).addEventListener('click', () => decide(false));
+  start();
+}
+
+/* ---- Frugal: the Ambleout numbers, then a model you can move ------------------------------ */
+function frugal(el) {
+  const KB = 32.5; const REGEN = 3000; const ALLOW = 10;
+  const routes = [['/whats-on/[when]', 8.93], ['/category/[slug]', 4.59], ['/area/[slug]', 4.78], ['everything else', 19.558 - 18.307]];
+  const replay = [['Crawler, respects robots', 22.77, 0.52], ['Crawler, ignores robots', 24.0, 0.02], ['Crawler, repeat visit', 24.0, 0.02], ['People, 40 sessions', 28.7, 0.63]];
+  const bar = (label, v, max, cls = '', extra = '') => `<div class="hb ${cls}"><span class="hb__l">${label}</span><span class="hb__t"><i style="width:${Math.min(100, (v / max) * 100)}%"></i></span><span class="hb__v">${extra || v.toFixed(2)}</span></div>`;
+  frame(el, {
+    kind: 'Measured', title: 'Where the bytes went, and what a different design changes',
+    body: `
+      <h4 class="demo__sub">1 · One week of Ambleout (24–30 Nov 2026), origin bytes in GB</h4>
+      <div class="hbs">${routes.map(([l, v], i) => bar(`<code>${l}</code>`, v, 20, i < 3 ? 'is-hot' : '', `${v.toFixed(2)} GB`)).join('')}</div>
+      <p class="demo__note">Three listing routes carried 93.6% of the origin bytes. About 95% of CDN requests were cache misses.</p>
+      <h4 class="demo__sub">2 · The same site under two designs. Move the traffic.</h4>
+      <div class="ctl"><label>Visits per month <output data-vo></output><input type="range" min="0" max="100" value="50" data-visits aria-label="Visits per month"></label>
+      <label>Share still rendered dynamically in the static-first design <output data-so></output><input type="range" min="0" max="100" value="10" data-share aria-label="Dynamic share"></label></div>
+      <div class="hbs hbs--model" data-model></div>
+      <p class="demo__note" data-insight></p>
+      <h4 class="demo__sub">3 · Replayed locally: origin transfer before and after, MB</h4>
+      <div class="pairs">${replay.map(([l, a, b]) => `<div class="pair"><span class="hb__l">${l}</span><span class="pair__bars"><i class="is-before" style="width:${(a / 30) * 100}%"></i><i class="is-after" style="width:${Math.max(1, (b / 30) * 100)}%"></i></span><span class="hb__v">${a} → ${b}</span></div>`).join('')}</div>`,
+    caption: 'Parts 1 and 3 are measured and come from Frugal’s Ambleout case study; part 3 is an archived local replay, not a live before-and-after. Part 2 is the case study’s own conditional model: visits × share dynamic × 32.5 KB per render, plus 3,000 regenerations, which reproduces its 2.05 GB and 19.60 GB figures. It ignores every other meter. The 10 GB line is the allowance in Ambleout’s incident.',
+    alt: 'Three charts. Three listing routes account for 93.6 percent of Ambleout’s origin bytes. A model shows that at 600,000 visits an all-dynamic design sends about 19.5 GB while a static-first design sends about 2.05 GB; at 6 million visits the static-first design reaches about 19.6 GB. A local replay shows origin transfer falling from tens of megabytes to under one.',
+  });
+  const v = $('[data-visits]', el); const sh = $('[data-share]', el);
+  const paint = () => {
+    const visits = 60000 * Math.pow(100, v.value / 100); const share = sh.value / 100;
+    const dyn = (visits * KB) / 1e6; const stat = (visits * share * KB + REGEN * KB) / 1e6;
+    $('[data-vo]', el).textContent = num(Math.round(visits / 1000) * 1000); $('[data-so]', el).textContent = `${sh.value}%`;
+    const max = 40;
+    const m = (l, g, c) => `<div class="hb ${c}"><span class="hb__l">${l}</span><span class="hb__t"><i style="width:${Math.min(100, (g / max) * 100)}%"></i><b class="hb__mark" style="left:${(ALLOW / max) * 100}%" title="10 GB allowance"></b></span><span class="hb__v">${g.toFixed(2)} GB</span></div>`;
+    $('[data-model]', el).innerHTML = m('All dynamic', dyn, dyn > ALLOW ? 'is-over' : '') + m('Static-first', stat, stat > ALLOW ? 'is-over' : 'is-ok');
+    $('[data-insight]', el).textContent = `Static-first at this traffic sends the bytes the all-dynamic design would send at about ${num((visits * share) + REGEN)} visits, which is ${dyn > 0 ? (dyn / stat).toFixed(1) : '–'}× less. The marker is the 10 GB allowance.`;
+  };
+  v.addEventListener('input', paint); sh.addEventListener('input', paint); paint();
+}
+
+/* ---- Cost Calculator: the price is not tokens × rate -------------------------------------- */
+function calculator(el) {
+  const R = { input: 5, cached: 0.5, write: 6.25, out: 25 };
+  frame(el, {
+    kind: 'Measured', title: 'One call, priced the way the library prices it',
+    controls: seg([['cache', 'Caching'], ['cliff', 'The cliff'], ['who', 'Who bills it']], 'Example'),
+    body: `<div data-pane="cache">
+        <div class="ctl">
+          <label>Fresh input tokens <output data-o="i"></output><input type="range" min="0" max="200000" step="1000" value="10000" data-k="i"></label>
+          <label>Cached input tokens (read) <output data-o="c"></output><input type="range" min="0" max="200000" step="1000" value="100000" data-k="c"></label>
+          <label>Tokens written to cache <output data-o="w"></output><input type="range" min="0" max="50000" step="1000" value="10000" data-k="w"></label>
+          <label>Output tokens <output data-o="o"></output><input type="range" min="0" max="20000" step="500" value="2000" data-k="o"></label>
+        </div>
+        <div class="stack" data-stack></div>
+        <p class="bigcost"><span data-total></span><small data-vs></small></p>
+      </div>
+      <div data-pane="cliff" hidden>
+        <div class="ctl"><label>Input tokens <output data-o="t"></output><input type="range" min="100000" max="400000" step="1000" value="271000" data-k="t"></label></div>
+        <svg class="cliff" viewBox="0 0 400 150" role="img" aria-label="Cost against input tokens, jumping at 272,000 tokens"><path data-line fill="none" stroke="var(--c-cost)" stroke-width="2.4"/><line data-cur y1="8" y2="132" stroke="var(--text)" stroke-dasharray="3 3"/><circle data-dot r="5" fill="var(--accent)"/><text x="6" y="146" class="ax">100K</text><text x="394" y="146" text-anchor="end" class="ax">400K tokens</text><text data-lbl x="274" y="14" class="ax" text-anchor="start">272K</text></svg>
+        <p class="bigcost"><span data-ctotal></span><small data-cnote></small></p>
+      </div>
+      <div data-pane="who" hidden><div class="hbs">
+        <div class="hb"><span class="hb__l">Anthropic API</span><span class="hb__t"><i style="width:${(3 / 7) * 100}%"></i></span><span class="hb__v">$3.00</span></div>
+        <div class="hb"><span class="hb__l">Amazon Bedrock, global endpoint</span><span class="hb__t"><i style="width:${(3 / 7) * 100}%"></i></span><span class="hb__v">$3.00</span></div>
+        <div class="hb is-hot"><span class="hb__l">Google Vertex AI, regional, input above 200K</span><span class="hb__t"><i style="width:${(6.6 / 7) * 100}%"></i></span><span class="hb__v">$6.60</span></div></div>
+        <p class="demo__note">The same Claude response, one million input tokens, nothing cached. Which invoice it lands on changes the price.</p></div>`,
+    caption: 'Rates and rules are the library’s own README examples (a Claude Opus-class model at $5 / $0.50 / $6.25 / $25 per million tokens for input, cached read, cache write and output; an OpenAI long-context rule that prices every token at $10 per million from 272,000 input tokens, instead of $5). Prices change, and I have not re-verified them against the providers today. One request, no cache-write amortisation.',
+    alt: 'Three examples. Caching: cached tokens cost a tenth of fresh input, so the same prompt can cost about a third as much. The cliff: crossing 272,000 input tokens doubles the rate for every token, so one extra token costs about $1.36. Who bills it: the same model costs $3.00 on Anthropic and Bedrock global, and $6.60 on Vertex regional above 200K.',
+  });
+  const k = (n) => +$(`[data-k="${n}"]`, el).value;
+  const paint = () => {
+    const [i, c, w, o] = ['i', 'c', 'w', 'o'].map(k);
+    $$('[data-o]', el).forEach((out) => { out.textContent = num(k(out.dataset.o)); });
+    const parts = [['Fresh input', i * R.input / 1e6], ['Cached read', c * R.cached / 1e6], ['Cache write', w * R.write / 1e6], ['Output', o * R.out / 1e6]];
+    const tot = parts.reduce((a, [, x]) => a + x, 0);
+    $('[data-stack]', el).innerHTML = parts.map(([l, x], n) => `<span class="stack__seg s${n}" style="flex:${Math.max(x, 0.00001)}" title="${l}"><b>${l}</b>${usd(x)}</span>`).join('');
+    const none = (i + c + w) * R.input / 1e6 + o * R.out / 1e6;
+    $('[data-total]', el).textContent = usd(tot);
+    $('[data-vs]', el).textContent = tot > 0 && none > tot * 1.02 ? `With no caching, the same tokens would cost ${usd(none)} (${(none / tot).toFixed(1)}×)` : 'Move the sliders. Cached reads cost a tenth of fresh input.';
+    /* the cliff */
+    const t = k('t'); const cost = (x) => x * (x >= 272000 ? 10 : 5) / 1e6;
+    const X = (x) => ((x - 100000) / 300000) * 400; const Y = (c2) => 132 - (c2 / 4.2) * 120;
+    const pts = []; for (let x = 100000; x <= 400000; x += 3000) { if (x >= 271000 && !pts.some((p) => p[2] === 'a')) { pts.push([X(271999), Y(cost(271999)), 'a'], [X(272000), Y(cost(272000)), 'b']); } if (x < 271000 || x >= 272000) pts.push([X(x), Y(cost(x))]); }
+    $('[data-line]', el).setAttribute('d', pts.map((p, n) => `${n ? 'L' : 'M'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(''));
+    $('[data-cur]', el).setAttribute('x1', X(t)); $('[data-cur]', el).setAttribute('x2', X(t));
+    $('[data-dot]', el).setAttribute('cx', X(t)); $('[data-dot]', el).setAttribute('cy', Y(cost(t)));
+    $('[data-ctotal]', el).textContent = usd(cost(t));
+    $('[data-cnote]', el).textContent = t >= 272000 ? 'Every token is now priced at $10 per million.' : `One more token past 272,000 would add ${usd(cost(272000) - cost(271999))}.`;
+  };
+  wireSeg(el, (v, g) => { if (!g.closest('.demo__bar')) return; $$('[data-pane]', el).forEach((p) => { p.hidden = p.dataset.pane !== v; }); });
+  el.addEventListener('input', paint); paint();
+}
+
+/* ---- PromptDeck: type the trigger ---------------------------------------------------------- */
+function promptdeck(el) {
+  const LIB = [
+    { cmd: 'paper', title: 'Read a paper critically', text: 'Read the paper below. List the claim, the evidence, and what would change my mind.', variants: { short: 'Summarise this paper in five bullet points.' } },
+    { cmd: 'code-review', title: 'Review a diff', text: 'Review this diff for bugs first, style second. Quote the line for each finding.' },
+    { cmd: 'explain', title: 'Explain simply', text: 'Explain this to a smart reader with no background. Use one example.' },
+    { cmd: 'meeting', title: 'Notes to decisions', text: 'Turn these notes into decisions, owners and open questions.' },
+  ];
+  frame(el, {
+    kind: 'Illustration', title: 'Type ;; and your own library appears',
+    body: `<div class="pd">
+      <div class="pd-try">Try <button type="button" data-try=";;paper">;;paper</button> <button type="button" data-try=";;paper:short">;;paper:short</button> <button type="button" data-try=";;code">;;code</button></div>
+      <div class="pd-box"><textarea rows="3" aria-label="A text field. Type ;; followed by a word to search your prompts." placeholder="Write anything, then type ;;pa"></textarea>
+      <ul class="pd-list" role="listbox" hidden></ul></div>
+      <p class="demo__note">Enter or Tab inserts the highlighted prompt, Esc closes. <code>:short</code> picks a variant.</p>
+    </div>`,
+    caption: 'Illustration with four sample prompts. This is how PromptDeck’s browser helper behaves: a typed trigger (default <code>;;</code>), a search over your local library, insertion into the field, and variants chosen by a suffix. The same library is available from a terminal CLI and a VS Code extension, and stays local: no account, cloud or telemetry.',
+    alt: 'A text field. Typing two semicolons and a word opens a list of matching saved prompts; choosing one replaces the typed trigger with the full prompt. A colon suffix selects a variant such as short.',
+  });
+  const ta = $('textarea', el); const list = $('.pd-list', el); let hits = []; let sel = 0; let tokenStart = -1;
+  const close = () => { list.hidden = true; hits = []; ta.removeAttribute('aria-activedescendant'); };
+  const render = () => {
+    list.innerHTML = hits.map((h, i) => `<li role="option" id="pd-${i}" aria-selected="${i === sel}" data-i="${i}"><strong>/${h.cmd}${h.variant ? `:${h.variant}` : ''}</strong><span>${h.text}</span></li>`).join('');
+    ta.setAttribute('aria-activedescendant', `pd-${sel}`);
+  };
+  const find = () => {
+    const m = ta.value.slice(0, ta.selectionStart).match(/;;([\w-]*)(?::([\w-]*))?$/);
+    if (!m) return close();
+    tokenStart = ta.selectionStart - m[0].length; const q = m[1].toLowerCase(); const vs = m[2];
+    hits = LIB.filter((p) => !q || p.cmd.includes(q) || p.title.toLowerCase().includes(q)).map((p) => (vs && p.variants?.[vs] ? { ...p, text: p.variants[vs], variant: vs } : p));
+    sel = 0; if (!hits.length) return close(); list.hidden = false; render();
+  };
+  const insert = (h) => { const end = ta.selectionStart; ta.value = ta.value.slice(0, tokenStart) + h.text + ta.value.slice(end); ta.selectionStart = ta.selectionEnd = tokenStart + h.text.length; close(); ta.focus(); };
+  ta.addEventListener('input', find);
+  ta.addEventListener('keydown', (ev) => {
+    if (list.hidden) return;
+    if (ev.key === 'ArrowDown') { ev.preventDefault(); sel = (sel + 1) % hits.length; render(); }
+    else if (ev.key === 'ArrowUp') { ev.preventDefault(); sel = (sel - 1 + hits.length) % hits.length; render(); }
+    else if (ev.key === 'Enter' || ev.key === 'Tab') { ev.preventDefault(); insert(hits[sel]); }
+    else if (ev.key === 'Escape') { ev.preventDefault(); close(); }
+  });
+  list.addEventListener('mousedown', (ev) => { const li = ev.target.closest('li'); if (li) { ev.preventDefault(); insert(hits[+li.dataset.i]); } });
+  $$('[data-try]', el).forEach((b) => b.addEventListener('click', () => { ta.value = b.dataset.try; ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); find(); }));
+}
+
+/* ---- Research: how many tokens does a diffusion model commit at once? ---------------------- */
+function unmasking(el) {
+  const N = 16;
+  const CONF = [0.92, 0.35, 0.78, 0.5, 0.97, 0.41, 0.66, 0.88, 0.3, 0.74, 0.95, 0.45, 0.6, 0.82, 0.38, 0.7];
+  frame(el, {
+    kind: 'Illustration', title: 'Filling in a sentence in fewer steps',
+    controls: `${seg([['conf', 'Most confident first'], ['ltr', 'Left to right']], 'Order')}<label class="inline">Tokens committed per step <output data-ko></output><input type="range" min="1" max="8" value="2" data-k aria-label="Tokens per step"></label><button type="button" class="linkish" data-run>Replay</button>`,
+    body: `<div class="um" data-cells></div><dl class="readout"><div><dt>Steps taken</dt><dd data-steps>0</dd></div><div><dt>Compared with one token at a time</dt><dd data-rel>0</dd></div></dl>`,
+    caption: 'Schematic, with invented confidence values: no data and no result. A diffusion language model starts with every position masked and commits some of them at each step. Committing more per step is cheaper, but whether the committed tokens are right is the research question: deciding <em>which</em> positions to commit, from the model’s confidence alone or from more, is what the unmasking-policy work studies. My own results are not published on this site yet.',
+    alt: 'Sixteen masked positions are revealed over several steps. Committing more tokens per step needs fewer steps, which costs less computation, but may commit wrong tokens. Order can be most confident first or left to right.',
+  });
+  const cells = $('[data-cells]', el); let order = 'conf'; let timer;
+  cells.innerHTML = Array.from({ length: N }, (_, i) => `<span class="um__c" style="--cf:${CONF[i]}"><b></b></span>`).join('');
+  const nodes = $$('.um__c', el);
+  const plan = () => {
+    const k = +$('[data-k]', el).value;
+    const idx = [...Array(N).keys()]; if (order === 'conf') idx.sort((a, b) => CONF[b] - CONF[a]);
+    const when = []; idx.forEach((pos, r) => { when[pos] = Math.floor(r / k) + 1; });
+    return { k, when, total: Math.ceil(N / k) };
+  };
+  const show = (upto, p) => { nodes.forEach((n, i) => { const on = p.when[i] <= upto; n.classList.toggle('is-on', on); n.firstChild.textContent = on ? p.when[i] : ''; }); $('[data-steps]', el).textContent = Math.min(upto, p.total); $('[data-rel]', el).textContent = `${(p.total / N * 100).toFixed(0)}% of the steps`; };
+  const run = () => {
+    clearInterval(timer); const p = plan(); $('[data-ko]', el).textContent = p.k;
+    if (reduced()) return show(p.total, p);
+    let s = 0; show(0, p); timer = setInterval(() => { s++; show(s, p); if (s >= p.total) clearInterval(timer); }, 520);
+  };
+  wireSeg(el, (v, g) => { if (!g.closest('.demo__bar')) return; order = v; run(); });
+  $('[data-k]', el).addEventListener('input', run); $('[data-run]', el).addEventListener('click', run); run();
+}
+
+const DEMOS = { agentlane, pigeon, frugal, calculator, promptdeck, unmasking };
+
+export function initDemos() {
+  const els = $$('[data-demo]'); if (!els.length) return;
+  const start = (el) => { const f = DEMOS[el.dataset.demo]; if (f && !el.dataset.ready) { el.dataset.ready = '1'; f(el); } };
+  if (!('IntersectionObserver' in window)) return els.forEach(start);
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); start(e.target); } }), { rootMargin: '250px' });
+  els.forEach((el) => io.observe(el));
+}
