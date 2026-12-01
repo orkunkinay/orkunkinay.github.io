@@ -166,6 +166,26 @@
       "problem": "Having access to financial products does not mean understanding them.",
       "role": "Lets people experience concepts like volatility and diversification first, and learn the terminology afterwards.",
       "open": "Does experience-first learning transfer better? The experiment is designed, not run."
+    },
+    {
+      "id": "global-piqa",
+      "entry": "research/global-piqa",
+      "layer": "legibility",
+      "also": [],
+      "mode": "research",
+      "problem": "Evaluations of what models know about everyday life are mostly in English, so where a model is weak elsewhere stays invisible.",
+      "role": "A participatory benchmark, written and verified by native speakers, that makes a model’s gaps across more than 100 languages visible. I am one of 380 authors and contributed Turkish examples.",
+      "open": "Does knowing where a model is weak change who it gets built for?"
+    },
+    {
+      "id": "tpn",
+      "entry": "research/task-projection-networks",
+      "layer": "cost",
+      "also": [],
+      "mode": "research",
+      "problem": "Teaching a large pre-trained model one narrow task usually means fine-tuning the whole model.",
+      "role": "Keeps the language model frozen and trains a small projection that pulls each input towards its class’s anchor. The economic saving is plausible but not measured on this site.",
+      "open": "How much of the cost of adapting a model can a small projection really remove?"
     }
   ],
   "notPlaced": [
@@ -186,16 +206,8 @@
       "note": "Dissertation. Page in development."
     },
     {
-      "entry": "research/global-piqa",
-      "note": "Publication. Page in development."
-    },
-    {
       "entry": "research/dj-ai",
-      "note": "Publication. Page in development."
-    },
-    {
-      "entry": "research/task-projection-networks",
-      "note": "Publication. Page in development."
+      "note": "Published at Audio Mostly 2025. About access to a professional skill, not agents, so it sits off this map."
     }
   ],
   "edges": [
@@ -295,6 +307,20 @@
       "kind": "potential",
       "short": "memory as another meter",
       "flow": "GPU memory could become one more meter that Frugal's policies gate. It is not."
+    },
+    {
+      "from": "tpn",
+      "to": "spec-decoding",
+      "kind": "conceptual",
+      "short": "the cost of using a big model",
+      "flow": "Both ask how little a large model must be changed or run to be useful: adapting it cheaply in one, serving it cheaply in the other. Different problems, one question."
+    },
+    {
+      "from": "global-piqa",
+      "to": "cost-calculator",
+      "kind": "conceptual",
+      "short": "see what you depend on",
+      "flow": "A weak link. Both make something about AI systems visible to the people who depend on them: where a model fails across languages, and what a call really costs."
     }
   ],
   "loops": [

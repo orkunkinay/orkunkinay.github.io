@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DJ AI · Orkun Kınay</title>
-  <meta name="description" content="Publication at ACM Audio Mostly x ICAD 2025.">
+  <title>DJ AI: optimizing playlist alignment and generating transitions · Orkun Kınay</title>
+  <meta name="description" content="A framework that orders songs by musical compatibility and generates the transitions between them, tested against a standard crossfade, from Audio Mostly 2025.">
   <link rel="canonical" href="https://orkunkinay.github.io/research/dj-ai/">
   <meta name="theme-color" content="#f6f4ee">
   <meta property="og:site_name" content="Orkun Kınay">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="DJ AI">
-  <meta property="og:description" content="Publication at ACM Audio Mostly x ICAD 2025.">
+  <meta property="og:title" content="DJ AI: optimizing playlist alignment and generating transitions">
+  <meta property="og:description" content="A framework that orders songs by musical compatibility and generates the transitions between them, tested against a standard crossfade, from Audio Mostly 2025.">
   <meta property="og:url" content="https://orkunkinay.github.io/research/dj-ai/">
   <meta property="og:image" content="https://orkunkinay.github.io/assets/img/og-default.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -31,39 +31,86 @@
       <header class="page-head">
         <p class="breadcrumb"><a href="/research/">Research</a> / DJ AI</p>
         <h1>DJ AI</h1>
+        <p class="lede">Can a playlist sound mixed, without a DJ doing the mixing?</p>
+        <p class="question">What if the order of the songs mattered as much as the sound of the join?</p>
         <p class="pub__authors" data-slot="authors"></p>
       </header>
-      <!-- Delete the notice below once this page has real content. -->
-      <p class="notice">Placeholder page. Content is being written. <a href="?empty">Preview the section structure</a></p>
       <div class="entry-meta" data-slot="meta"></div>
-
       <div class="entry-layout">
-        <!-- Each body is empty until it has content; empty sections are hidden. Keep `></div>` with nothing inside. -->
         <div data-toc-source>
-        <section class="entry-section" id="abstract">
-          <h2>Abstract</h2>
-          <div class="entry-section__body prose"></div>
-        </section>
-        <section class="entry-section" id="links">
-          <h2>Links</h2>
-          <div class="entry-section__body prose" data-slot="links"></div>
-        </section>
-        <section class="entry-section" id="figures">
-          <h2>Figures</h2>
-          <div class="entry-section__body prose"></div>
-        </section>
-        <section class="entry-section" id="notes">
-          <h2>Notes</h2>
-          <div class="entry-section__body prose"></div>
-        </section>
-        <section class="entry-section" id="citation">
-          <h2>Citation</h2>
-          <div class="entry-section__body prose"></div>
-        </section>
+          <figure data-demo="djai"></figure>
+          <noscript><p class="notice">An interactive chart appears here with JavaScript. The results are also listed below.</p></noscript>
+          <section class="entry-section" id="observation">
+            <h2>What I noticed</h2>
+            <div class="entry-section__body prose prose--wide">
+              <p>A playlist is a list. A DJ set is a performance. The difference is the join: between two songs a DJ chooses which songs sit together, where one should end and the next begin, and lines up the beat so the seam disappears. Streaming apps mostly do the opposite, a fixed fade between whatever comes next.</p>
+              <p>That leaves a gap between professional tools, which need a lot of manual setting, and everyday listeners, who get nothing.</p>
+            </div>
+          </section>
+          <section class="entry-section" id="insight">
+            <h2>Order is part of the prompt</h2>
+            <div class="entry-section__body prose prose--wide">
+              <p>The usual way to automate this treats ordering and transitions as two separate problems. DJ-AI treats them as one. A good order is what makes a good transition possible, so the system first picks <em>which songs belong together</em> and only then generates the join. The paper draws an analogy to prompting a language model: the quality of what comes out depends on how well the input is arranged.</p>
+              <ol class="chain">
+                <li><span class="claim">Listen</span> <span class="note">key, tempo and energy of every track</span></li>
+                <li><span class="claim">Order</span> <span class="note">a graph of tracks that can follow each other; the longest compatible path becomes the playlist</span></li>
+                <li><span class="claim">Find the seam</span> <span class="note">compare the last 30 seconds of one song with the start of the next, using audio embeddings</span></li>
+                <li><span class="claim">Align the beat</span> <span class="note">stretch the transition to the right tempo without changing pitch</span></li>
+                <li><span class="claim">Generate the join</span> <span class="note">a music-generation model writes the transition, which is then smoothed</span></li>
+              </ol>
+              <p>A track is compatible with another when its key is identical, adjacent or complementary on the Camelot wheel, its tempo is within two beats per minute, and its energy rises gently.</p>
+            </div>
+          </section>
+          <section class="entry-section" id="evidence">
+            <h2>Evidence</h2>
+            <div class="entry-section__body prose prose--wide">
+              <p>Two kinds of measurement, both against a standard crossfade. The objective one compares tonal similarity (chromatic cosine distance) and rhythmic alignment (dynamic time warping); lower is better. The chart above has both.</p>
+              <ul>
+                <li><strong>On a curated, already compatible playlist</strong> the two methods were close. Chromatic cosine distance was 0.3735 for DJ-AI and 0.3888 for the crossfade; DTW distance was 4.3117 against 4.5018.</li>
+                <li><strong>On randomly chosen songs</strong> the gap widened. Cosine distance was 0.3894 against 0.4112; DTW was 4.4038 against 4.7111.</li>
+                <li><strong>In a blind listening test</strong> with 20 participants (professional DJs, amateur DJs and casual listeners) hearing ten pairs each, DJ-AI transitions were preferred 70.5% of the time.</li>
+              </ul>
+              <p>The most interesting result is what it says about the problem: most of the gain comes from picking compatible songs and segments, not only from the generated sound.</p>
+            </div>
+          </section>
+          <section class="entry-section" id="limits">
+            <h2>What this does not show</h2>
+            <div class="entry-section__body prose prose--wide">
+              <ul>
+                <li>The listening test is small, and the baseline is a fixed crossfade, not another learned method.</li>
+                <li>The objective metrics measure tonal and rhythmic similarity. They are a proxy for how a transition <em>feels</em>, and the paper itself discusses why other metrics were rejected, including one that would be biased by the embedding model the system uses.</li>
+                <li>On curated playlists the objective difference is small.</li>
+                <li>Dynamic time warping is expensive, and the system is not shown to run in real time.</li>
+              </ul>
+            </div>
+          </section>
+          <section class="entry-section" id="reading">
+            <h2>Why it might matter</h2>
+            <div class="entry-section__body prose prose--wide">
+              <p class="chain-note">Editorial reading.</p>
+              <p>DJ-AI is the one project here that is not about agents. What it shares with the rest is a question about <em>access</em>: a skill that took professionals years and many manual settings, made available to someone who just wants their playlist to flow. Whether that is good for DJs is a question the paper does not take on.</p>
+            </div>
+          </section>
+          <section class="entry-section" id="links">
+            <h2>Links</h2>
+            <div class="entry-section__body prose prose--wide" data-slot="links"></div>
+          </section>
+          <section class="entry-section" id="citation">
+            <h2>Citation</h2>
+            <div class="entry-section__body prose prose--wide">
+              <pre><code>@inproceedings{kinay2025djai,
+  title     = {{DJ AI}: Optimizing Playlist Alignment and Generating Transitions with Generative and Embedding Models},
+  author    = {K{\i}nay, Orkun and Tekdemir, Mehmet Bar{\i}{\c{s}} and G{\"o}ky{\i}lmaz, G{\"o}ktu{\u{g}} and Yavuz, Ekmel and Ay, Berk and Bal{\c{c}}{\i}soy, Selim},
+  booktitle = {Proceedings of the 20th Audio Mostly Conference},
+  year      = {2025},
+  address   = {Coimbra, Portugal}
+}</code></pre>
+            </div>
+          </section>
+
         </div>
         <nav class="toc" data-toc aria-label="Contents"></nav>
       </div>
-
       <nav class="pager" data-slot="pager" aria-label="More research"></nav>
     </div>
   </main>

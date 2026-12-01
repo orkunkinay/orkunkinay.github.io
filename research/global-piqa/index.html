@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Global PIQA · Orkun Kınay</title>
-  <meta name="description" content="Publication at NeurIPS 2026.">
+  <title>Global PIQA: evaluating commonsense reasoning across 100+ languages and cultures · Orkun Kınay</title>
+  <meta name="description" content="A participatory benchmark of everyday physical commonsense, written and verified by native speakers across more than 100 languages. I contributed Turkish examples.">
   <link rel="canonical" href="https://orkunkinay.github.io/research/global-piqa/">
   <meta name="theme-color" content="#f6f4ee">
   <meta property="og:site_name" content="Orkun Kınay">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Global PIQA">
-  <meta property="og:description" content="Publication at NeurIPS 2026.">
+  <meta property="og:title" content="Global PIQA: evaluating commonsense reasoning across 100+ languages and cultures">
+  <meta property="og:description" content="A participatory benchmark of everyday physical commonsense, written and verified by native speakers across more than 100 languages. I contributed Turkish examples.">
   <meta property="og:url" content="https://orkunkinay.github.io/research/global-piqa/">
   <meta property="og:image" content="https://orkunkinay.github.io/assets/img/og-default.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -31,39 +31,93 @@
       <header class="page-head">
         <p class="breadcrumb"><a href="/research/">Research</a> / Global PIQA</p>
         <h1>Global PIQA</h1>
+        <p class="lede">What does a language model know about everyday life outside English?</p>
+        <p class="question">Who gets to decide what counts as common sense?</p>
         <p class="pub__authors" data-slot="authors"></p>
       </header>
-      <!-- Delete the notice below once this page has real content. -->
-      <p class="notice">Placeholder page. Content is being written. <a href="?empty">Preview the section structure</a></p>
       <div class="entry-meta" data-slot="meta"></div>
-
       <div class="entry-layout">
-        <!-- Each body is empty until it has content; empty sections are hidden. Keep `></div>` with nothing inside. -->
         <div data-toc-source>
-        <section class="entry-section" id="abstract">
-          <h2>Abstract</h2>
-          <div class="entry-section__body prose"></div>
-        </section>
-        <section class="entry-section" id="links">
-          <h2>Links</h2>
-          <div class="entry-section__body prose" data-slot="links"></div>
-        </section>
-        <section class="entry-section" id="figures">
-          <h2>Figures</h2>
-          <div class="entry-section__body prose"></div>
-        </section>
-        <section class="entry-section" id="notes">
-          <h2>Notes</h2>
-          <div class="entry-section__body prose"></div>
-        </section>
-        <section class="entry-section" id="citation">
-          <h2>Citation</h2>
-          <div class="entry-section__body prose"></div>
-        </section>
+          <section class="entry-section" id="observation">
+            <h2>What I noticed</h2>
+            <div class="entry-section__body prose prose--wide">
+              <p>Almost everything we know about how well language models handle everyday physical reasoning comes from English. But everyday knowledge is local. What you do to keep a drink cold, how food is prepared, what a household has to hand: these differ across cultures, and a model that does well in English may know much less about how most of the world actually lives.</p>
+            </div>
+          </section>
+          <section class="entry-section" id="format">
+            <h2>What the benchmark asks</h2>
+            <div class="entry-section__body prose prose--wide">
+              <p>Global PIQA keeps the format of the original English PIQA: a goal, two candidate solutions, and one that is right. What changes is who writes it.</p>
+              <figure class="pq" aria-label="The format of an example">
+                <div class="pq__row pq__row--goal"><span>Goal</span><p>A situation and something you want to achieve.</p></div>
+                <div class="pq__row"><span>A</span><p>One way to do it.</p></div>
+                <div class="pq__row"><span>B</span><p>Another way. Exactly one is right, and knowing which depends on knowing the world the question comes from.</p></div>
+                <figcaption>The shape of an item. I am not reproducing real items: the authors intend the benchmark for evaluation only, and publishing them would risk leaking them into training data.</figcaption>
+              </figure>
+            </div>
+          </section>
+          <section class="entry-section" id="insight">
+            <h2>A benchmark built by the people who live in it</h2>
+            <div class="entry-section__body prose prose--wide">
+              <p>The benchmark is <strong>participatory</strong>. Instead of translating English questions, researchers wrote items by hand in their own languages, and native speakers verified every one. More than half of the examples in the non-parallel split refer to local foods, customs or traditions.</p>
+              <div class="facts">
+                <div><b>141</b><span>language varieties</span></div>
+                <div><b>19</b><span>language families</span></div>
+                <div><b>24</b><span>writing systems</span></div>
+                <div><b>350+</b><span>researchers</span></div>
+                <div><b>65+</b><span>countries</span></div>
+              </div>
+              <p>A second, parallel split translates more culturally neutral questions into 131 varieties, so the same question can be compared directly across languages.</p>
+              <p><strong>My part.</strong> I am one of the authors, and I contributed Turkish examples.</p>
+            </div>
+          </section>
+          <section class="entry-section" id="evidence">
+            <h2>What the benchmark found</h2>
+            <div class="entry-section__body prose prose--wide">
+              <ul>
+                <li>The strongest models do well in aggregate, but <strong>performance varies a lot by language</strong>: in the parallel split, the accuracy gap between languages is as large as 68 percentage points.</li>
+                <li>Weaker results cluster in lower-resource languages.</li>
+                <li>The authors conclude that everyday knowledge, not only complex reasoning or expert knowledge, remains an area for improvement.</li>
+              </ul>
+              <p>The paper counts 116 language varieties in its first version and 141 in the later one, so numbers differ between versions. The figures here are from the latest arXiv abstract.</p>
+            </div>
+          </section>
+          <section class="entry-section" id="limits">
+            <h2>What this does not show</h2>
+            <div class="entry-section__body prose prose--wide">
+              <ul>
+                <li>I am one of 380 authors. The benchmark is a collective result and I did not lead it.</li>
+                <li>It measures a model’s answer to a two-choice question. It does not show that a model could act on that knowledge.</li>
+                <li>Hand-written, verified examples are high quality but small in number per language, so some languages have far fewer items than others.</li>
+              </ul>
+            </div>
+          </section>
+          <section class="entry-section" id="reading">
+            <h2>Why it might matter</h2>
+            <div class="entry-section__body prose prose--wide">
+              <p class="chain-note">Editorial reading.</p>
+              <p>This is the research thread closest to <strong>legibility</strong>. Before anyone can decide whether a model is good enough, they need to be able to see where it is weak. A benchmark made by many hands in many languages is a way of making a model’s gaps visible to the people living in them. It is also an economic question: the cheaper intelligence becomes, the more it matters who it works well for.</p>
+            </div>
+          </section>
+          <section class="entry-section" id="links">
+            <h2>Links</h2>
+            <div class="entry-section__body prose prose--wide" data-slot="links"></div>
+          </section>
+          <section class="entry-section" id="citation">
+            <h2>Citation</h2>
+            <div class="entry-section__body prose prose--wide">
+              <pre><code>@article{chang2025globalpiqa,
+  title   = {Global {PIQA}: Evaluating Commonsense Reasoning Across 100+ Languages and Cultures},
+  author  = {Chang, Tyler A. and Arnett, Catherine and others},
+  journal = {arXiv preprint arXiv:2510.24081},
+  year    = {2025}
+}</code></pre>
+            </div>
+          </section>
+
         </div>
         <nav class="toc" data-toc aria-label="Contents"></nav>
       </div>
-
       <nav class="pager" data-slot="pager" aria-label="More research"></nav>
     </div>
   </main>

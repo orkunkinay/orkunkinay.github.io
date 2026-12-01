@@ -276,21 +276,27 @@
     {
       "collection": "research",
       "slug": "global-piqa",
-      "title": "Global PIQA",
+      "title": "Global PIQA: Evaluating Commonsense Reasoning Across 100+ Languages and Cultures",
       "kind": "research",
       "year": 2026,
-      "status": "placeholder",
+      "status": "published",
       "featured": true,
-      "summary": "Publication at NeurIPS 2026.",
+      "summary": "A participatory benchmark of everyday physical commonsense written and verified by native speakers in 141 language varieties. One of 380 authors; I contributed Turkish examples.",
       "venue": "NeurIPS 2026",
       "venueShort": "NeurIPS 2026",
-      "authors": null,
+      "authors": [
+        "Tyler A. Chang",
+        "Catherine Arnett",
+        "and 378 others, including Orkun Kınay"
+      ],
       "tags": [
         "language-models",
-        "NLP",
+        "evaluation",
         "research"
       ],
-      "links": {}
+      "links": {
+        "paper": "https://arxiv.org/abs/2510.24081"
+      }
     },
     {
       "collection": "research",
@@ -315,37 +321,54 @@
     {
       "collection": "research",
       "slug": "dj-ai",
-      "title": "DJ AI",
+      "title": "DJ AI: Optimizing Playlist Alignment and Generating Transitions with Generative and Embedding Models",
       "kind": "research",
       "year": 2025,
-      "status": "placeholder",
+      "status": "published",
       "featured": true,
-      "summary": "Publication at ACM Audio Mostly x ICAD 2025.",
-      "venue": "ACM Audio Mostly x ICAD 2025",
-      "venueShort": "Audio Mostly × ICAD 2025",
-      "authors": null,
+      "summary": "Order songs by musical compatibility, then generate the transitions between them. Preferred over a standard crossfade by 70.5% of listeners in a blind test of 20.",
+      "venue": "ACM Audio Mostly 2025",
+      "venueShort": "Audio Mostly 2025",
+      "authors": [
+        "Orkun Kınay",
+        "Mehmet Barış Tekdemir",
+        "Göktuğ Gökyılmaz",
+        "Ekmel Yavuz",
+        "Berk Ay",
+        "Selim Balcısoy"
+      ],
       "tags": [
         "audio",
+        "generative-models",
         "research"
       ],
-      "links": {}
+      "links": {
+        "paper": "https://research.sabanciuniv.edu/id/eprint/52373/"
+      }
     },
     {
       "collection": "research",
       "slug": "task-projection-networks",
-      "title": "Task Projection Networks",
+      "title": "Task-Oriented Optimization of Pre-Trained Language Models with Task Projection Network",
       "kind": "research",
       "year": 2025,
-      "status": "placeholder",
+      "status": "published",
       "featured": true,
-      "summary": "Publication at IEEE SIU 2025.",
+      "summary": "Keep a language model frozen; train a small projection that pulls each input towards its class anchor.",
       "venue": "IEEE SIU 2025",
       "venueShort": "IEEE SIU 2025",
-      "authors": null,
-      "tags": [
-        "research"
+      "authors": [
+        "Orkun Kınay",
+        "Murat Barkın Kınay"
       ],
-      "links": {}
+      "tags": [
+        "language-models",
+        "research",
+        "cost-of-intelligence"
+      ],
+      "links": {
+        "paper": "https://doi.org/10.1109/SIU66497.2025.11112512"
+      }
     },
     {
       "collection": "writing",

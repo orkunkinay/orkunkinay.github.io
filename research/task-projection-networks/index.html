@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Task Projection Networks · Orkun Kınay</title>
-  <meta name="description" content="Publication at IEEE SIU 2025.">
+  <title>Task-oriented optimization of pre-trained language models with Task Projection Network · Orkun Kınay</title>
+  <meta name="description" content="Keeping a language model frozen and training a small projection that pulls each input towards its class anchor, from IEEE SIU 2025.">
   <link rel="canonical" href="https://orkunkinay.github.io/research/task-projection-networks/">
   <meta name="theme-color" content="#f6f4ee">
   <meta property="og:site_name" content="Orkun Kınay">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Task Projection Networks">
-  <meta property="og:description" content="Publication at IEEE SIU 2025.">
+  <meta property="og:title" content="Task-oriented optimization of pre-trained language models with Task Projection Network">
+  <meta property="og:description" content="Keeping a language model frozen and training a small projection that pulls each input towards its class anchor, from IEEE SIU 2025.">
   <meta property="og:url" content="https://orkunkinay.github.io/research/task-projection-networks/">
   <meta property="og:image" content="https://orkunkinay.github.io/assets/img/og-default.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -31,39 +31,79 @@
       <header class="page-head">
         <p class="breadcrumb"><a href="/research/">Research</a> / Task Projection Networks</p>
         <h1>Task Projection Networks</h1>
+        <p class="lede">Do you have to change a giant model to teach it one small task?</p>
+        <p class="question">What if the model stayed as it is, and only the space around it was reshaped?</p>
         <p class="pub__authors" data-slot="authors"></p>
       </header>
-      <!-- Delete the notice below once this page has real content. -->
-      <p class="notice">Placeholder page. Content is being written. <a href="?empty">Preview the section structure</a></p>
       <div class="entry-meta" data-slot="meta"></div>
-
       <div class="entry-layout">
-        <!-- Each body is empty until it has content; empty sections are hidden. Keep `></div>` with nothing inside. -->
         <div data-toc-source>
-        <section class="entry-section" id="abstract">
-          <h2>Abstract</h2>
-          <div class="entry-section__body prose"></div>
-        </section>
-        <section class="entry-section" id="links">
-          <h2>Links</h2>
-          <div class="entry-section__body prose" data-slot="links"></div>
-        </section>
-        <section class="entry-section" id="figures">
-          <h2>Figures</h2>
-          <div class="entry-section__body prose"></div>
-        </section>
-        <section class="entry-section" id="notes">
-          <h2>Notes</h2>
-          <div class="entry-section__body prose"></div>
-        </section>
-        <section class="entry-section" id="citation">
-          <h2>Citation</h2>
-          <div class="entry-section__body prose"></div>
-        </section>
+          <figure data-demo="tpn"></figure>
+          <noscript><p class="notice">An interactive schematic appears here with JavaScript. The method is described below.</p></noscript>
+          <section class="entry-section" id="observation">
+            <h2>What I noticed</h2>
+            <div class="entry-section__body prose prose--wide">
+              <p>A pre-trained language model already knows a great deal about meaning. When you want it to do one narrow thing, such as sorting customer messages into a few dozen intents, the usual answer is to fine-tune it, which means changing a very large model for a very small job.</p>
+            </div>
+          </section>
+          <section class="entry-section" id="insight">
+            <h2>Reshape the space, not the model</h2>
+            <div class="entry-section__body prose prose--wide">
+              <p>The Task Projection Network keeps the language model <strong>frozen</strong> and trains a small network on top. Each class gets an <em>anchor</em>, a point in the model’s embedding space, and the network learns to move any message towards the anchor of its class. To classify a new message, you project it and see which anchor it landed nearest.</p>
+              <ol class="chain">
+                <li><span class="claim">Embed</span> <span class="note">a frozen, pre-trained encoder turns a message into a point</span></li>
+                <li><span class="claim">Anchor</span> <span class="note">each class gets one anchor, kept apart from the others</span></li>
+                <li><span class="claim">Project</span> <span class="note">a small trained network pulls the point towards its class’s anchor</span></li>
+                <li><span class="claim">Decide</span> <span class="note">the nearest anchor is the answer</span></li>
+              </ol>
+              <p>Only the small projection is trained. The expensive part, the language model, never changes.</p>
+            </div>
+          </section>
+          <section class="entry-section" id="evidence">
+            <h2>Evidence</h2>
+            <div class="entry-section__body prose prose--wide">
+              <p>The technique was illustrated on the Banking77 intent-classification dataset, using a multilingual embedding model, and it is published as a four-page paper at IEEE SIU 2025. I have not reproduced the paper’s numerical results on this page, so for those, please read the paper.</p>
+            </div>
+          </section>
+          <section class="entry-section" id="limits">
+            <h2>What this does not show</h2>
+            <div class="entry-section__body prose prose--wide">
+              <ul>
+                <li>The schematic above is invented to show the idea. Its points and distances are not data from the paper.</li>
+                <li>It is a short conference paper on one kind of task, text classification, and I make no claim about generation or other tasks.</li>
+                <li>A frozen encoder caps what the method can do: if the embedding space does not separate two classes, a small projection can only help so much.</li>
+              </ul>
+            </div>
+          </section>
+          <section class="entry-section" id="reading">
+            <h2>Why it might matter</h2>
+            <div class="entry-section__body prose prose--wide">
+              <p class="chain-note">Editorial reading.</p>
+              <p>This is the earliest piece of work on this site that asks a <strong>cost</strong> question: how little of a large model do you need to change to make it useful for a specific task? The projection is tiny compared with the model it sits on, so training and updating are cheap. That is an economic argument as much as a technical one, though I have not measured the saving here.</p>
+            </div>
+          </section>
+          <section class="entry-section" id="links">
+            <h2>Links</h2>
+            <div class="entry-section__body prose prose--wide" data-slot="links"></div>
+          </section>
+          <section class="entry-section" id="citation">
+            <h2>Citation</h2>
+            <div class="entry-section__body prose prose--wide">
+              <pre><code>@inproceedings{kinay2025taskprojection,
+  title     = {Task-Oriented Optimization of Pre-Trained Language Models with Task Projection Network},
+  author    = {K{\i}nay, Orkun and K{\i}nay, Murat Bark{\i}n},
+  booktitle = {2025 33rd Signal Processing and Communications Applications Conference (SIU)},
+  publisher = {IEEE},
+  year      = {2025},
+  pages     = {1--4},
+  doi       = {10.1109/SIU66497.2025.11112512}
+}</code></pre>
+            </div>
+          </section>
+
         </div>
         <nav class="toc" data-toc aria-label="Contents"></nav>
       </div>
-
       <nav class="pager" data-slot="pager" aria-label="More research"></nav>
     </div>
   </main>

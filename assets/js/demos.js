@@ -345,7 +345,62 @@ function strategies(el) {
   paint();
 }
 
-const DEMOS = { agentlane, pigeon, frugal, calculator, promptdeck, unmasking, sources, strategies };
+/* ---- DJ AI: measured results from the paper ------------------------------------------------- */
+function djai(el) {
+  const R = {
+    curated: { cos: [0.3735, 0.3888], dtw: [4.3117, 4.5018], label: 'Curated, already compatible playlist' },
+    random: { cos: [0.3894, 0.4112], dtw: [4.4038, 4.7111], label: 'Randomly chosen songs' },
+  };
+  frame(el, {
+    kind: 'Measured', title: 'DJ-AI against a standard crossfade',
+    controls: seg([['curated', 'Curated playlist'], ['random', 'Random songs']], 'Test set'),
+    body: `<div data-bars></div><p class="demo__note">Lower is better. Bars start at zero, so small differences look small: that is the honest scale.</p>
+      <p class="demo__sub">Blind listening test · 20 listeners, 10 pairs each</p>
+      <div class="split" role="img" aria-label="DJ-AI transitions were chosen 70.5 percent of the time and the crossfade 29.5 percent"><i class="split__a" style="width:70.5%"><b>DJ-AI 70.5%</b></i><i class="split__b" style="width:29.5%"><b>Crossfade 29.5%</b></i></div>`,
+    caption: 'All numbers are from the paper (Audio Mostly 2025). Chromatic cosine distance measures tonal similarity across the join; chromatic DTW distance measures rhythmic alignment. The listening test had professional DJs, amateur DJs and casual listeners. It is a small sample against one baseline.',
+    alt: 'On a curated playlist DJ-AI scored 0.3735 against 0.3888 for a crossfade on cosine distance, and 4.3117 against 4.5018 on DTW. On random songs it scored 0.3894 against 0.4112 and 4.4038 against 4.7111. In a blind test of 20 listeners DJ-AI transitions were preferred 70.5 percent of the time.',
+  });
+  const out = $('[data-bars]', el);
+  const row = (name, [a, b], max) => `<div class="djr"><p class="djr__n">${name}<small>${(((b - a) / b) * 100).toFixed(1)}% lower with DJ-AI</small></p>
+    <div class="hb"><span class="hb__l">DJ-AI</span><span class="hb__t"><i class="is-good" style="width:${(a / max) * 100}%"></i></span><span class="hb__v">${a}</span></div>
+    <div class="hb"><span class="hb__l">Crossfade</span><span class="hb__t"><i style="width:${(b / max) * 100}%"></i></span><span class="hb__v">${b}</span></div></div>`;
+  const paint = (k) => { const r = R[k]; out.innerHTML = row('Tonal mismatch (chromatic cosine distance)', r.cos, 0.5) + row('Rhythmic mismatch (chromatic DTW distance)', r.dtw, 5.5); };
+  wireSeg(el, (v, g) => { if (g.closest('.demo__bar')) paint(v); });
+  paint('curated');
+}
+
+/* ---- Task Projection Network: a schematic -------------------------------------------------- */
+function tpn(el) {
+  frame(el, {
+    kind: 'Illustration', title: 'Pull each message towards its class’s anchor',
+    controls: `<label class="inline">Projection <output data-po>0%</output><input type="range" min="0" max="100" value="0" data-s aria-label="Projection strength"></label><button type="button" class="linkish" data-go>Animate</button>`,
+    body: `<svg class="tpn" viewBox="0 0 400 260" role="img" aria-label="Points of three classes that overlap, and move toward three anchors as the projection grows"><rect x="0.5" y="0.5" width="399" height="259" fill="none" stroke="var(--line)"/><g data-layer></g></svg>
+      <dl class="readout"><div><dt>Nearest anchor is the wrong class</dt><dd data-wrong class="is-bad">0</dd></div><div><dt>Messages</dt><dd data-n>0</dd></div></dl>`,
+    caption: 'Schematic with invented points. It shows the idea: the encoder is frozen, a small network learns to move each input towards its class’s anchor, and the nearest anchor decides. The straight-line movement here is a simplification of what the network learns. It is not data from the paper.',
+    alt: 'Three groups of points overlap at first. As the projection increases, each point moves towards the anchor for its class, and fewer points are nearest to the wrong anchor.',
+  });
+  const rnd = (() => { let a = 7; return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; })();
+  const anchors = [[80, 70], [320, 80], [200, 205]]; const cols = ['var(--c-cost)', 'var(--c-attention)', 'var(--c-authority)'];
+  const pts = []; const mid = [200, 130];
+  anchors.forEach((a, c) => { for (let i = 0; i < 12; i++) { const bx = mid[0] + (a[0] - mid[0]) * 0.45, by = mid[1] + (a[1] - mid[1]) * 0.45; pts.push({ c, x: bx + (rnd() - 0.5) * 120, y: by + (rnd() - 0.5) * 90 }); } });
+  const layer = $('[data-layer]', el); const NS = 'http://www.w3.org/2000/svg';
+  const mk = (tag, at) => { const n = document.createElementNS(NS, tag); for (const k in at) n.setAttribute(k, at[k]); layer.append(n); return n; };
+  const aN = anchors.map((a, c) => { const r = mk('circle', { cx: a[0], cy: a[1], r: 11, fill: 'none', stroke: cols[c], 'stroke-width': 2.5 }); mk('circle', { cx: a[0], cy: a[1], r: 3, fill: cols[c] }); return r; });
+  const pN = pts.map((p) => mk('circle', { r: 5, fill: cols[p.c], 'fill-opacity': 0.85, stroke: 'var(--bg)', 'stroke-width': 1 }));
+  const slider = $('[data-s]', el);
+  const paint = () => {
+    const t = slider.value / 100; let wrong = 0;
+    pts.forEach((p, i) => { const a = anchors[p.c]; const x = p.x + (a[0] - p.x) * t; const y = p.y + (a[1] - p.y) * t;
+      let best = 0, bd = 1e9; anchors.forEach((q, k) => { const d = (q[0] - x) ** 2 + (q[1] - y) ** 2; if (d < bd) { bd = d; best = k; } });
+      const bad = best !== p.c; if (bad) wrong++;
+      pN[i].setAttribute('cx', x); pN[i].setAttribute('cy', y); pN[i].setAttribute('stroke', bad ? 'var(--text)' : 'var(--bg)'); pN[i].setAttribute('stroke-width', bad ? 2.2 : 1); });
+    $('[data-wrong]', el).textContent = wrong; $('[data-n]', el).textContent = pts.length; $('[data-po]', el).textContent = `${slider.value}%`;
+  };
+  let timer; $('[data-go]', el).addEventListener('click', () => { clearInterval(timer); slider.value = 0; paint(); if (reduced()) { slider.value = 100; return paint(); } timer = setInterval(() => { slider.value = +slider.value + 2; paint(); if (+slider.value >= 100) clearInterval(timer); }, 40); });
+  slider.addEventListener('input', () => { clearInterval(timer); paint(); }); paint();
+}
+
+const DEMOS = { djai, tpn, agentlane, pigeon, frugal, calculator, promptdeck, unmasking, sources, strategies };
 
 export function initDemos() {
   const els = $$('[data-demo]'); if (!els.length) return;

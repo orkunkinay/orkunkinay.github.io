@@ -864,3 +864,24 @@ input[type="range"] { width: 100%; accent-color: var(--accent); min-height: 2rem
 .chip__mode, .chip small { opacity: 1; color: var(--text-soft); }
 .chip--also .chip__mode, .chip--also small { color: var(--text-faint); }
 .chip[aria-pressed="true"] .chip__mode, .chip[aria-pressed="true"] small { color: inherit; }
+
+/* Research pages */
+.djr { margin-top: var(--space-4); } .djr__n { font-size: var(--step--1); font-weight: 600; } .djr__n small { display: block; font-weight: 400; color: var(--c-legibility); font-family: var(--font-mono); font-size: var(--step--2); }
+.hb__t i.is-good { background: var(--c-legibility); }
+.split { display: flex; height: 2.6rem; margin-top: var(--space-3); border: 1px solid var(--line); }
+.split i { display: flex; align-items: center; padding-inline: var(--space-3); font-style: normal; font-size: var(--step--1); white-space: nowrap; overflow: hidden; }
+.split__a { background: color-mix(in srgb, var(--c-legibility) 45%, transparent); } .split__b { background: var(--bg-sunk); color: var(--text-soft); }
+.split b { font-weight: 500; }
+.tpn { width: 100%; max-width: 38rem; height: auto; margin-top: var(--space-2); display: block; }
+.pq { margin: var(--space-4) 0 0; max-width: 34rem; border: 1.5px solid var(--text); }
+.pq__row { display: grid; grid-template-columns: 4rem 1fr; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-top: 1px solid var(--line); }
+.pq__row:first-child { border-top: 0; background: var(--bg-sunk); }
+.pq__row span { font-family: var(--font-mono); font-size: var(--step--2); text-transform: uppercase; letter-spacing: 0.05em; color: var(--c-legibility); padding-top: 0.25em; }
+.pq__row p { margin: 0; font-size: var(--step--1); }
+.pq figcaption { padding: var(--space-3) var(--space-4); border-top: 1px solid var(--line); font-size: var(--step--2); color: var(--text-soft); }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: var(--space-3); margin-block: var(--space-4); }
+.facts div { border-top: 2px solid var(--c-legibility); padding-top: var(--space-2); }
+.facts b { display: block; font-size: var(--step-3); font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.facts span { font-size: var(--step--1); color: var(--text-soft); }
+[data-demo="djai"] { min-height: 33rem; } [data-demo="tpn"] { min-height: 38rem; }
+@media (min-width: 62rem) { [data-demo="djai"] { min-height: 26rem; } [data-demo="tpn"] { min-height: 31rem; } }
