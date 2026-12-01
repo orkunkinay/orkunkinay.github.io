@@ -29,15 +29,50 @@
   <header class="site-header" id="site-header"><noscript><div class="wrap"><a href="/">Orkun Kınay</a> · <a href="/archive/">Archive</a></div></noscript></header>
   <main id="main" tabindex="-1">
     <div class="wrap">
-      <section class="intro">
-        <h1>Orkun Kınay</h1>
-        <p class="role mono">Research Engineer / ML Engineer</p>
-        <p class="statement">Cheap intelligence moves the bottleneck. I work on where it moves to.</p>
-        <div class="home-lead">
-          <p>When intelligence gets cheap, it stops being the scarce thing. What becomes scarce is <strong>a person’s attention</strong>, <strong>the authority they hand over</strong>, and <strong>the ability to see what it costs</strong>. I build tools for those new bottlenecks, such as sharing a browser with an agent, staying in the loop with it, and pricing it before the invoice arrives.</p>
-          <p>The projects began as separate irritations. <a href="/ecosystem/">The ecosystem</a> is my attempt, after the fact, to say how they relate, and which of those relations are documented and which are only my reading.</p>
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="hero__kicker mono">Orkun Kınay · Research Engineer / ML Engineer</p>
+        <h1 id="hero-title">Cheap intelligence moves the bottleneck.</h1>
+        <p class="hero__sub">Between an intention and its outcome stand four things. Each project here is an attempt to open one.</p>
+
+        <div class="path" data-hero>
+          <div class="path__end path__start"><span class="orb" aria-hidden="true"></span><p><strong>An intention</strong><small>“Let an agent handle this.”</small></p></div>
+          <ol class="gates">
+            <li class="gate is-open" data-layer="cost">
+              <button class="gate__head" type="button" aria-expanded="true"><span class="gate__bar" aria-hidden="true"></span><span class="gate__name">Cost</span><span class="gate__q">What will it cost, and when do I find out?</span></button>
+              <ul class="gate__projects">
+                <li><a href="/projects/frugal/"><span data-glyph="frugal"></span>Frugal</a></li>
+                <li><a href="/projects/openai-cost-calculator/"><span data-glyph="cost-calculator"></span>Cost Calculator</a></li>
+                <li><a href="/ecosystem/?p=vram-oracle"><span data-glyph="vram-oracle"></span>vram-oracle</a></li>
+              </ul>
+            </li>
+            <li class="gate is-open" data-layer="attention">
+              <button class="gate__head" type="button" aria-expanded="true"><span class="gate__bar" aria-hidden="true"></span><span class="gate__name">Attention</span><span class="gate__q">Whose time does delegating consume?</span></button>
+              <ul class="gate__projects">
+                <li><a href="/projects/agentlane/"><span data-glyph="agentlane"></span>AgentLane</a></li>
+                <li><a href="/projects/pigeon/"><span data-glyph="pigeon"></span>Pigeon</a></li>
+                <li><a href="/projects/promptdeck/"><span data-glyph="promptdeck"></span>PromptDeck</a></li>
+              </ul>
+            </li>
+            <li class="gate is-open" data-layer="authority">
+              <button class="gate__head" type="button" aria-expanded="true"><span class="gate__bar" aria-hidden="true"></span><span class="gate__name">Authority</span><span class="gate__q">How much may it do as me, and can I take it back?</span></button>
+              <ul class="gate__projects">
+                <li><a href="/ecosystem/?p=codex-session-share"><span data-glyph="codex-session-share"></span>codex-session-share</a></li>
+                <li class="is-also"><a href="/projects/agentlane/"><span data-glyph="agentlane"></span>AgentLane</a></li>
+                <li class="is-also"><a href="/projects/pigeon/"><span data-glyph="pigeon"></span>Pigeon</a></li>
+              </ul>
+            </li>
+            <li class="gate is-open" data-layer="legibility">
+              <button class="gate__head" type="button" aria-expanded="true"><span class="gate__bar" aria-hidden="true"></span><span class="gate__name">Legibility</span><span class="gate__q">Can I see how the thing I depend on works?</span></button>
+              <ul class="gate__projects">
+                <li><a href="/projects/garden-finance/"><span data-glyph="garden-finance"></span>Garden Finance</a></li>
+                <li class="is-also"><a href="/projects/openai-cost-calculator/"><span data-glyph="cost-calculator"></span>Cost Calculator</a></li>
+              </ul>
+            </li>
+          </ol>
+          <div class="path__end path__goal"><span class="orb" aria-hidden="true"></span><p><strong>An outcome</strong><small>Done, and still mine.</small></p></div>
+          <span class="orb orb--travel" aria-hidden="true"></span>
         </div>
-        <hr class="rule">
+        <p class="hero__foot"><button type="button" class="linkish" data-hero-replay>Replay</button><span class="faint mono">Illustration. Solid projects address a gate; faint ones also touch it.</span><a class="section-more" href="/ecosystem/">Explore the ecosystem →</a></p>
       </section>
 
       <section class="section" aria-labelledby="work">

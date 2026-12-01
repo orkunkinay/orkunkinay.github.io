@@ -523,3 +523,68 @@ html.show-empty .entry-section__body:empty::before { content: "empty — add con
 @media (prefers-reduced-motion: reduce) { .chip { transition: none; } }
 .browse-by { margin-top: var(--space-4); color: var(--text-soft); }
 .browse-by a { text-decoration-color: var(--accent); }
+
+/* 12. Visual language ------------------------------------------------------------
+   Colour means something: each of the four problems has one hue, used everywhere it appears
+   (hero gates, map bands, chips, pills, demos). Hatching means friction. A filled disc is an
+   intention or outcome. Dashed lines are relations that are not technical links. */
+:root {
+  --c-cost: #a16207; --c-attention: #0e7490; --c-authority: #7e22ce; --c-legibility: #4d7c0f;
+}
+:root[data-theme="dark"] {
+  --c-cost: #e0b050; --c-attention: #5cc8dc; --c-authority: #b793f0; --c-legibility: #9bd05a;
+}
+[data-layer="cost"] { --c: var(--c-cost); }
+[data-layer="attention"] { --c: var(--c-attention); }
+[data-layer="authority"] { --c: var(--c-authority); }
+[data-layer="legibility"] { --c: var(--c-legibility); }
+
+.glyph { width: 1.25em; height: 1.25em; flex: none; vertical-align: -0.25em; }
+[data-glyph] { display: inline-flex; }
+
+/* hero */
+.hero { padding-top: var(--space-6); }
+.hero__kicker { color: var(--text-soft); }
+.hero h1 { margin-top: var(--space-3); font-size: clamp(2.3rem, 1.5rem + 4.4vw, 4.6rem); line-height: 1.02; letter-spacing: -0.035em; max-width: 14em; }
+.hero__sub { margin-top: var(--space-4); max-width: 34rem; font-size: var(--step-1); color: var(--text-soft); }
+.path { position: relative; margin-top: var(--space-6); display: grid; gap: var(--space-4); }
+.path__end { display: flex; align-items: center; gap: var(--space-3); }
+.path__end p { margin: 0; line-height: 1.25; }
+.path__end small { display: block; color: var(--text-soft); font-size: var(--step--1); }
+.orb { width: 1.1rem; height: 1.1rem; border-radius: 50%; background: var(--accent); flex: none; box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 22%, transparent); }
+.path__goal .orb { background: none; border: 2px solid var(--accent); box-shadow: none; }
+.orb--travel { position: absolute; left: -0.55rem; top: -0.55rem; z-index: 3; opacity: 0; pointer-events: none; }
+.path.is-armed .orb--travel { opacity: 1; transition: transform 0.9s cubic-bezier(.5,0,.2,1), opacity .3s; }
+.path.is-done .path__start .orb { opacity: 0.35; }
+.gates { display: grid; gap: var(--space-4); position: relative; }
+.gates::before { content: ""; position: absolute; background: var(--line); z-index: 0; left: 0.5rem; top: 0; bottom: 0; width: 1px; }
+.gate { position: relative; z-index: 1; padding-left: var(--space-5); }
+.gate__head { all: unset; cursor: pointer; display: grid; gap: 0.15rem; grid-template-columns: 1fr; position: relative; }
+.gate__head:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+.gate__bar { position: absolute; left: calc(-1 * var(--space-5)); top: 0.2rem; width: 1rem; height: 1.6rem; background: repeating-linear-gradient(135deg, var(--c) 0 3px, transparent 3px 7px); border: 1.5px solid var(--c); transition: transform .6s cubic-bezier(.5,0,.2,1), opacity .6s; transform-origin: top; }
+.gate.is-open .gate__bar { transform: scaleY(0.18); opacity: 0.45; }
+.gate__name { font-size: var(--step-2); font-weight: 600; color: var(--c); line-height: 1.1; }
+.gate__q { color: var(--text-soft); font-size: var(--step--1); max-width: 20rem; }
+.gate__projects { margin-top: var(--space-3); display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
+.gate__projects a { display: inline-flex; align-items: center; gap: 0.4rem; text-decoration: none; font-size: var(--step--1); padding: 0.25rem 0; border-bottom: 1px solid var(--c); }
+.gate__projects a:hover { background: color-mix(in srgb, var(--c) 12%, transparent); }
+.gate__projects .is-also a { border-bottom-style: dashed; color: var(--text-soft); }
+.gate__projects .glyph { color: var(--c); }
+.path.is-armed .gate:not(.is-open) .gate__projects { opacity: 0; transform: translateY(-4px); pointer-events: none; }
+.gate__projects { transition: opacity .5s .2s, transform .5s .2s; }
+.hero__foot { margin-top: var(--space-5); display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-5); }
+.hero__foot .section-more { margin-left: auto; }
+.linkish { all: unset; cursor: pointer; font-family: var(--font-mono); font-size: var(--step--1); border-bottom: 1px solid var(--accent); }
+.linkish:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+@media (min-width: 56rem) {
+  .path { grid-template-columns: 9rem minmax(0, 1fr) 9rem; align-items: start; gap: var(--space-4) var(--space-5); }
+  .path__start, .path__goal { margin-top: 0.15rem; }
+  .gates { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-5); }
+  .gates::before { left: 0; right: 0; top: 1.5rem; bottom: auto; width: auto; height: 1px; }
+  .gate { padding-left: 0; }
+  .gate__head { padding-top: 3.6rem; }
+  .gate__bar { left: 0; top: 0; width: 1.1rem; height: 3rem; transform-origin: center; }
+  .gate.is-open .gate__bar { transform: scale(0.45, 0.12); }
+  .path__start, .path__goal { flex-direction: column; align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) { .gate__bar, .gate__projects, .orb--travel { transition: none !important; } }
