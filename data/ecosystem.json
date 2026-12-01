@@ -403,7 +403,7 @@
         },
         {
           "stage": "evaluate",
-          "text": "Reach is measured, with about 26,300 downloads in six months. Accuracy against real invoices is not.",
+          "text": "Reach is measured, with more than 55,000 PyPI downloads. Accuracy against real invoices is not.",
           "documented": true
         },
         {

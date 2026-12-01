@@ -149,7 +149,7 @@
       "status": "published",
       "featured": true,
       "summary": "The same Claude response costs $3.00 or $6.60 depending on who bills it. A Python library that prices LLM calls across 13 providers, shows its assumptions and refuses to guess.",
-      "stat": "26k PyPI downloads in six months",
+      "stat": "55k+ PyPI downloads",
       "tags": [
         "cost-of-intelligence",
         "open-source",
