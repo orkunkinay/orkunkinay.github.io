@@ -94,3 +94,14 @@ One-time setup: **Settings → Pages → Build and deployment → Source: GitHub
 Placeholders are marked in the UI ("Authors to be added", "Link to be added") and as `null`
 in `data/content.json`: years, authors, venue details, Google Scholar / LinkedIn / CV URLs,
 the biography, experience and education details, and dedicated OpenGraph images.
+
+## The ecosystem
+
+`data/ecosystem.json` is the single source for the `/ecosystem/` map, the loop view, the timeline
+and the "Role in the ecosystem" section on project pages.
+
+To add a project: add a node (`layer`, optional `also`, `problem`, `role`, `mode`) and any edges.
+Every edge needs a `kind`: `documented` (must cite a source `href`), `shared-setting`, `conceptual`
+or `potential`. Never record an integration that does not exist. For a project page, add
+`<section class="entry-section" id="ecosystem">` with a `data-slot="ecosystem"` body, as in the
+existing essays. `node scripts/site.mjs check` validates node, layer and edge references.
