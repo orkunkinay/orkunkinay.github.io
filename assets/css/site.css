@@ -698,3 +698,27 @@ input[type="range"] { width: 100%; accent-color: var(--accent); min-height: 2rem
 @media (prefers-reduced-motion: reduce) { .al-caret { animation: none; } .stack__seg, .hb__t i, .pg-wait i, .um__c { transition: none; } }
 .readout dd, .eco-panel dd { margin: 0; } .readout > div { min-width: 7rem; }
 .inline { white-space: nowrap; } .inline input { width: 9rem; }
+
+/* 14. Alive, not distracting --------------------------------------------------------------- */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.18s; }
+::view-transition-group(project-glyph) { animation-duration: 0.35s; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+.head-glyph { display: inline-flex; margin-right: 0.45em; color: var(--c, var(--accent)); vertical-align: 0.05em; }
+.head-glyph .glyph { width: 0.8em; height: 0.8em; }
+.glyph--lg { width: 1.1em; height: 1.1em; color: var(--c-ink, var(--accent-ink)); }
+.flow { fill: var(--accent); } .flow--potential { fill: var(--text-faint); } .flow--conceptual, .flow--shared-setting { fill: var(--text-soft); }
+.legend-note { grid-column: 1 / -1; font-family: var(--font-mono); font-size: var(--step--2); color: var(--text-faint); }
+
+.band h3 { color: var(--c); }
+.band header { border-left: 3px solid var(--c); padding-left: var(--space-3); }
+.chip { border-left-width: 5px; border-left-color: var(--c); }
+.chip__mode { display: flex; align-items: center; gap: 0.4rem; }
+.chip .glyph { width: 1.1rem; height: 1.1rem; color: var(--c); }
+.chip[aria-pressed="true"] .glyph { color: var(--bg); }
+.layer-pill { border-color: var(--c, var(--accent)); color: var(--text); }
+.entry__name { display: flex; align-items: center; gap: 0.5rem; }
+.entry__name .glyph { width: 1.05rem; height: 1.05rem; color: var(--accent-ink); }
+.fold { margin-top: var(--space-3); max-width: none; }
+.fold > summary { cursor: pointer; font-family: var(--font-mono); font-size: var(--step--1); color: var(--text-soft); padding-block: var(--space-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.fold[open] > summary { margin-bottom: var(--space-4); }

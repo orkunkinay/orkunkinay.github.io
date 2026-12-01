@@ -7,6 +7,7 @@
 
 import { load } from './data.js';
 import { esc } from './render.js';
+import { glyph } from './glyphs.js';
 
 let pending;
 const loadEco = () => (pending ??= fetch('/data/ecosystem.json').then((r) => {
@@ -50,7 +51,7 @@ function renderMap(el, eco, data) {
   const chip = (n, layer, primary) => {
     const i = nodeInfo(n, data);
     return `<li><button type="button" class="chip${primary ? '' : ' chip--also'}" data-node="${n.id}" data-primary="${primary}" aria-pressed="false">
-      <span class="chip__mode" data-mode="${n.mode}">${esc(n.mode)}</span>${esc(i.label)}${n.status ? `<small>${esc(n.status)}</small>` : ''}</button></li>`;
+      <span class="chip__mode" data-mode="${n.mode}">${glyph(n.id)}${esc(n.mode)}</span>${esc(i.label)}${n.status ? `<small>${esc(n.status)}</small>` : ''}</button></li>`;
   };
   const bands = eco.layers.map((l) => {
     const items = eco.nodes.filter((n) => n.layer === l.id).map((n) => chip(n, l.id, true))
@@ -71,6 +72,7 @@ function renderMap(el, eco, data) {
     </div>
     <div class="eco-legend" aria-label="How to read the lines">
       ${KIND_ORDER.map((k) => `<span><i class="swatch swatch--${k}"></i>${esc(eco.kinds[k].label)}: ${esc(eco.kinds[k].gloss)}</span>`).join('')}
+      <span class="legend-note">A moving dot travels from the source of an idea or constraint to what it informs.</span>
     </div>
     <div class="eco-panel" aria-live="polite" tabindex="-1"></div>
     <details class="eco-unplaced"><summary>Work not yet placed (${eco.notPlaced.length})</summary>
@@ -109,6 +111,12 @@ function renderMap(el, eco, data) {
       p.setAttribute('d', `M${a.x},${a.y} Q${ctrl} ${b.x},${b.y}`);
       p.setAttribute('class', `line line--${r.kind}`);
       svg.append(p);
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const dot = document.createElementNS(NS, 'circle'); dot.setAttribute('r', r.kind === 'potential' ? 2.5 : 3.5); dot.setAttribute('class', `flow flow--${r.kind}`);
+        const am = document.createElementNS(NS, 'animateMotion'); am.setAttribute('dur', '2.6s'); am.setAttribute('repeatCount', 'indefinite'); am.setAttribute('path', p.getAttribute('d'));
+        if (!r.outgoing) { am.setAttribute('keyPoints', '1;0'); am.setAttribute('keyTimes', '0;1'); am.setAttribute('calcMode', 'linear'); }
+        dot.append(am); svg.append(dot);
+      }
     }
   };
 
@@ -123,14 +131,14 @@ function renderMap(el, eco, data) {
       c.classList.toggle('is-dim', Boolean(selected) && id !== selected && !related.has(id));
     });
     if (!selected) {
-      panel.innerHTML = `<p class="eco-hint">Choose a project to see the problem it addresses, what it does, and how it relates to the others. Related projects light up; the line labels say what flows between them.</p>`;
+      panel.innerHTML = `<p class="eco-hint">Choose a project to see the problem it addresses, what it does, and how it relates to the others. Related projects light up. Each relation below says what flows between them.</p>`;
     } else {
       const n = nodes[selected]; const i = nodeInfo(n, data);
       const layers = [n.layer, ...(n.also ?? [])].map((id) => eco.layers.find((l) => l.id === id).name).join(' · ');
       const rels = relations(eco, selected);
       panel.innerHTML = `
         <p class="eco-panel__meta">${esc(n.mode)} · ${esc(layers)}${n.status ? ` · ${esc(n.status)}` : ''}</p>
-        <h3>${i.href ? `<a href="${esc(i.href)}">${esc(i.title)}${i.internal ? ' essay →' : ' ↗'}</a>` : esc(i.title)}</h3>
+        <h3>${glyph(n.id, 'glyph--lg')} ${i.href ? `<a href="${esc(i.href)}">${esc(i.title)}${i.internal ? ' essay →' : ' ↗'}</a>` : esc(i.title)}</h3>
         <dl>
           <dt>The problem</dt><dd>${esc(n.problem)}</dd>
           <dt>Its role</dt><dd>${esc(n.role)}</dd>
@@ -257,11 +265,13 @@ function renderRole(el, eco, data) {
   const id = el.closest('[data-entry]')?.dataset.entry;
   const node = eco.nodes.find((n) => n.entry === id);
   if (!node) { el.closest('section')?.setAttribute('hidden', ''); return; }
+  const head = document.querySelector('.page-head h1');
+  if (head && !head.querySelector('.glyph')) head.insertAdjacentHTML('afterbegin', `<span class="head-glyph" style="view-transition-name: project-glyph" data-layer="${node.layer}">${glyph(node.id)}</span>`);
   const nodes = byId(eco);
   const layers = [node.layer, ...(node.also ?? [])].map((l) => eco.layers.find((x) => x.id === l));
   const rels = relations(eco, node.id);
   el.innerHTML = `
-    <p>${layers.map((l, i) => `<a class="layer-pill${i ? ' layer-pill--also' : ''}" href="/ecosystem/?layer=${l.id}">${esc(l.name)}</a>`).join(' ')}</p>
+    <p>${layers.map((l, i) => `<a class="layer-pill${i ? ' layer-pill--also' : ''}" data-layer="${l.id}" href="/ecosystem/?layer=${l.id}">${esc(l.name)}</a>`).join(' ')}</p>
     <p><strong>${esc(layers[0].question)}</strong> ${esc(node.role)}</p>
     ${rels.length ? `<ul class="rel-list">${rels.map((r) => relationItem(eco, data, nodes, r)).join('')}</ul>` : ''}
     <p><a href="/ecosystem/?p=${node.id}">See it on the map →</a></p>`;

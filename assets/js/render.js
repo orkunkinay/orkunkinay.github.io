@@ -1,3 +1,5 @@
+import { glyph } from './glyphs.js';
+
 /* Markup builders. Each returns an HTML string; all data goes through esc(). */
 
 export const esc = (s) =>
@@ -38,7 +40,7 @@ export function projectEntry(data, e, n, { feature = false } = {}) {
   return `<li class="entry${feature ? ' entry--feature' : ''}">
     <span class="entry__no">${pad(n)}</span>
     <div class="entry__body">
-      ${e.headline ? `<p class="entry__name">${esc(e.title)}</p>` : ''}
+      ${e.headline ? `<p class="entry__name">${glyph(e.slug)}${esc(e.title)}</p>` : ''}
       <h3 class="entry__title"><a href="${e.url}">${esc(e.headline ?? e.title)}<span aria-hidden="true">→</span></a></h3>
       <p class="entry__summary">${esc(e.summary)}</p>
       ${tagList(e.tags)}
