@@ -31,17 +31,23 @@
       <header class="page-head">
         <p class="breadcrumb"><a href="/research/">Research</a> / Global PIQA</p>
         <h1>Global PIQA</h1>
-        <p class="lede">What does a language model know about everyday life outside English?</p>
-        <p class="question">Who gets to decide what counts as common sense?</p>
+        <p class="lede">A benchmark of what language models know about everyday life across more than 100 languages. I contributed Turkish data.</p>
+        <p class="question">Whose everyday knowledge do language models actually have?</p>
         <p class="pub__authors" data-slot="authors"></p>
       </header>
       <div class="entry-meta" data-slot="meta"></div>
       <div class="entry-layout">
         <div data-toc-source>
-          <section class="entry-section" id="observation">
-            <h2>What I noticed</h2>
+          <section class="entry-section" id="role">
+            <h2>My role</h2>
             <div class="entry-section__body prose prose--wide">
-              <p>Almost everything we know about how well language models handle everyday physical reasoning comes from English. But everyday knowledge is local. What you do to keep a drink cold, how food is prepared, what a household has to hand: these differ across cultures, and a model that does well in English may know much less about how most of the world actually lives.</p>
+              <p class="callout">Global PIQA is the work of its 380 authors, listed first by Tyler A. Chang and Catherine Arnett. <strong>I am one of them, and I contributed Turkish data.</strong> The design of the benchmark, its other languages and its findings are theirs. This page summarises their paper.</p>
+            </div>
+          </section>
+          <section class="entry-section" id="problem">
+            <h2>The problem it addresses</h2>
+            <div class="entry-section__body prose prose--wide">
+              <p>Most evaluations of how well language models handle everyday physical reasoning are in English, yet everyday knowledge is local. How food is prepared, what a household has to hand and which customs apply differ across cultures, so a model that does well in English may know much less about how most of the world lives.</p>
             </div>
           </section>
           <section class="entry-section" id="format">
@@ -52,12 +58,12 @@
                 <div class="pq__row pq__row--goal"><span>Goal</span><p>A situation and something you want to achieve.</p></div>
                 <div class="pq__row"><span>A</span><p>One way to do it.</p></div>
                 <div class="pq__row"><span>B</span><p>Another way. Exactly one is right, and knowing which depends on knowing the world the question comes from.</p></div>
-                <figcaption>The shape of an item. I am not reproducing real items: the authors intend the benchmark for evaluation only, and publishing them would risk leaking them into training data.</figcaption>
+                <figcaption>The shape of an item. Real items are not reproduced here: the authors intend the benchmark for evaluation only, and publishing them would risk leaking them into training data.</figcaption>
               </figure>
             </div>
           </section>
-          <section class="entry-section" id="insight">
-            <h2>A benchmark built by the people who live in it</h2>
+          <section class="entry-section" id="how">
+            <h2>How it was built</h2>
             <div class="entry-section__body prose prose--wide">
               <p>The benchmark is <strong>participatory</strong>. Instead of translating English questions, researchers wrote items by hand in their own languages, and native speakers verified every one. More than half of the examples in the non-parallel split refer to local foods, customs or traditions.</p>
               <div class="facts">
@@ -68,11 +74,16 @@
                 <div><b>65+</b><span>countries</span></div>
               </div>
               <p>A second, parallel split translates more culturally neutral questions into 131 varieties, so the same question can be compared directly across languages.</p>
-              <p><strong>My part.</strong> I am one of the authors, and I contributed Turkish examples.</p>
+            </div>
+          </section>
+          <section class="entry-section" id="mine">
+            <h2>My contribution</h2>
+            <div class="entry-section__body prose prose--wide">
+              <p>I contributed Turkish data to the benchmark. That is the whole of my part: I did not design the benchmark, the methodology or the analysis, and I had no role in the other languages.</p>
             </div>
           </section>
           <section class="entry-section" id="evidence">
-            <h2>What the benchmark found</h2>
+            <h2>What the authors found</h2>
             <div class="entry-section__body prose prose--wide">
               <ul>
                 <li>The strongest models do well in aggregate, but <strong>performance varies a lot by language</strong>: in the parallel split, the accuracy gap between languages is as large as 68 percentage points.</li>
@@ -83,20 +94,19 @@
             </div>
           </section>
           <section class="entry-section" id="limits">
-            <h2>What this does not show</h2>
+            <h2>Limits</h2>
             <div class="entry-section__body prose prose--wide">
               <ul>
-                <li>I am one of 380 authors. The benchmark is a collective result and I did not lead it.</li>
-                <li>It measures a model’s answer to a two-choice question. It does not show that a model could act on that knowledge.</li>
+                <li>These are the authors’ findings, summarised here. They are not my analysis.</li>
+                <li>The benchmark measures a model’s answer to a two-choice question. It does not show that a model could act on that knowledge.</li>
                 <li>Hand-written, verified examples are high quality but small in number per language, so some languages have far fewer items than others.</li>
               </ul>
             </div>
           </section>
-          <section class="entry-section" id="reading">
-            <h2>Why it might matter</h2>
+          <section class="entry-section" id="why">
+            <h2>Why it is on this site</h2>
             <div class="entry-section__body prose prose--wide">
-              <p class="chain-note">Editorial reading.</p>
-              <p>This is the research thread closest to <strong>legibility</strong>. Before anyone can decide whether a model is good enough, they need to be able to see where it is weak. A benchmark made by many hands in many languages is a way of making a model’s gaps visible to the people living in them. It is also an economic question: the cheaper intelligence becomes, the more it matters who it works well for.</p>
+              <p>A model’s gaps are easier to act on once they can be seen. That is why a collective benchmark like this connects to my own work on <strong>legibility</strong>. The idea of the benchmark is not mine.</p>
             </div>
           </section>
           <section class="entry-section" id="links">
@@ -114,7 +124,6 @@
 }</code></pre>
             </div>
           </section>
-
         </div>
         <nav class="toc" data-toc aria-label="Contents"></nav>
       </div>

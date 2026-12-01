@@ -281,7 +281,7 @@
       "year": 2026,
       "status": "published",
       "featured": true,
-      "summary": "A participatory benchmark of everyday physical commonsense written and verified by native speakers in 141 language varieties. One of 380 authors; I contributed Turkish examples.",
+      "summary": "A participatory benchmark of everyday physical commonsense across 141 language varieties, by 380 authors. I contributed Turkish data.",
       "venue": "NeurIPS 2026",
       "venueShort": "NeurIPS 2026",
       "authors": [

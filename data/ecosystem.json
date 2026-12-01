@@ -174,7 +174,7 @@
       "also": [],
       "mode": "research",
       "problem": "Evaluations of what models know about everyday life are mostly in English, so where a model is weak elsewhere stays invisible.",
-      "role": "A participatory benchmark, written and verified by native speakers, that makes a model’s gaps across more than 100 languages visible. I am one of 380 authors and contributed Turkish examples.",
+      "role": "A participatory benchmark by 380 authors that makes a model’s gaps across more than 100 languages visible. I contributed Turkish data; the benchmark is not my work.",
       "open": "Does knowing where a model is weak change who it gets built for?"
     },
     {

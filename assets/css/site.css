@@ -885,3 +885,4 @@ input[type="range"] { width: 100%; accent-color: var(--accent); min-height: 2rem
 .facts span { font-size: var(--step--1); color: var(--text-soft); }
 [data-demo="djai"] { min-height: 33rem; } [data-demo="tpn"] { min-height: 38rem; }
 @media (min-width: 62rem) { [data-demo="djai"] { min-height: 26rem; } [data-demo="tpn"] { min-height: 31rem; } }
+.callout { padding: var(--space-3) var(--space-4); border-left: 3px solid var(--c-legibility); background: var(--bg-sunk); max-width: var(--measure); }
