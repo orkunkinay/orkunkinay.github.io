@@ -4,9 +4,9 @@ import { esc } from './render.js';
 
 const NAV = [
   ['Projects', '/projects/'],
+  ['Ecosystem', '/ecosystem/'],
   ['Research', '/research/'],
   ['Writing', '/writing/'],
-  ['Ideas', '/ideas/'],
   ['About', '/about/'],
 ];
 
@@ -52,6 +52,7 @@ export function mountShell() {
       <p>© ${new Date().getFullYear()} Orkun Kınay</p>
       <ul>
         <li><a href="/feed.xml">RSS</a></li>
+        <li><a href="/ideas/">Ideas</a></li>
         <li><a href="/archive/">Archive</a></li>
         <li><a href="/tags/">Tags</a></li>
         <li><a href="${REPO}">Source</a></li>

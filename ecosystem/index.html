@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The ecosystem · Orkun Kınay</title>
+  <meta name="description" content="How a set of separate projects fit together: the problems they address, what flows between them, which links are documented, and how each one feeds the next.">
+  <link rel="canonical" href="https://orkunkinay.github.io/ecosystem/">
+  <meta name="theme-color" content="#f6f4ee">
+  <meta property="og:site_name" content="Orkun Kınay">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The ecosystem">
+  <meta property="og:description" content="How a set of separate projects fit together: the problems they address, what flows between them, which links are documented, and how each one feeds the next.">
+  <meta property="og:url" content="https://orkunkinay.github.io/ecosystem/">
+  <meta property="og:image" content="https://orkunkinay.github.io/assets/img/og-default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="Orkun Kınay" href="/feed.xml">
+  <script src="/assets/js/theme.js"></script>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script type="module" src="/assets/js/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header"><noscript><div class="wrap"><a href="/">Orkun Kınay</a> · <a href="/archive/">Archive</a></div></noscript></header>
+  <main id="main" tabindex="-1">
+    <div class="wrap">
+      <header class="page-head">
+        <p class="eyebrow">The ecosystem</p>
+        <h1>Cheap intelligence moves the bottleneck.</h1>
+        <p class="lede">I work on where it moves to.</p>
+      </header>
+
+      <section class="section" aria-labelledby="thesis">
+        <div class="section-head"><h2 class="section-title" id="thesis"><span class="idx">01</span>The idea</h2></div>
+        <div class="prose">
+          <p>When intelligence gets cheap, it stops being the scarce thing. What becomes scarce is <strong>a person’s attention</strong>, <strong>the authority they are willing to hand over</strong>, and <strong>the ability to see what it all costs</strong>. I build instruments for those new bottlenecks, and I test them against evidence rather than assertion.</p>
+          <p class="chain-note">This is a description I wrote after the fact. The projects were not planned from it. Most of them began as a single irritation: an agent taking over my pointer, a bill I did not expect, a prompt I had already written. The pattern is something I noticed once there were enough of them to compare.</p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="map">
+        <div class="section-head"><h2 class="section-title" id="map"><span class="idx">02</span>The map</h2><a class="section-more" href="#text">Read it as text ↓</a></div>
+        <div class="prose"><p>Four problems, and the work that addresses each. A project can serve more than one, and appears in each band it touches. Nothing here is drawn as a diagram of software: <strong>none of these tools calls another.</strong> The lines show how the questions relate, and each line says whether that relation is documented, shared, conceptual or only possible.</p></div>
+        <div data-ecosystem-map><noscript><p class="empty">The interactive map needs JavaScript. The same content is in <a href="#text">the text version</a> below.</p></noscript></div>
+      </section>
+
+      <section class="section" aria-labelledby="cycle">
+        <div class="section-head"><h2 class="section-title" id="cycle"><span class="idx">03</span>A cycle I think I see</h2></div>
+        <div class="prose prose--wide">
+          <p>Here is the version of the story I am tempted to tell, with how much of it my work actually supports.</p>
+          <ol class="chain">
+            <li><span class="claim">Intelligence gets cheaper, so autonomous work becomes affordable.</span> <span class="note">Background assumption. My work does not test it.</span></li>
+            <li><span class="claim">Autonomy creates new costs.</span> <span class="note">Documented once: automated visitors drove Ambleout’s overage (<a href="/projects/frugal/">Frugal</a>).</span></li>
+            <li><span class="claim">It also creates problems of attention and authority.</span> <span class="note">The problems are documented (<a href="/projects/agentlane/">AgentLane</a>, <a href="/projects/pigeon/">Pigeon</a>). Whether the answers keep people in control is not measured.</span></li>
+            <li><span class="claim">Solving them makes real applications workable, and the applications expose new limits.</span> <span class="note">The limits are documented: a 96% underestimate, native dialogs that are not isolated. The first half is a hope.</span></li>
+          </ol>
+          <p>So it holds as a loop in two places, and as an argument in the rest. I would rather say that than draw a smooth circle.</p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="loops">
+        <div class="section-head"><h2 class="section-title" id="loops"><span class="idx">04</span>How one project feeds the next</h2></div>
+        <div class="prose"><p>Each project follows the same loop: observe, question, understand, engineer, evaluate, learn, with the last step becoming the next observation. Choose an example to see which steps the repository documents and which I am inferring.</p></div>
+        <div data-ecosystem-loops></div>
+      </section>
+
+      <section class="section" aria-labelledby="foundations">
+        <div class="section-head"><h2 class="section-title" id="foundations"><span class="idx">05</span>Why it matters, and how much I can claim</h2></div>
+        <div class="prose prose--wide">
+          <h3>What happens when the marginal cost of intelligence falls?</h3>
+          <p><span class="tagline">Interpretation.</span> What was cheap to ignore becomes the constraint. In my own work that has taken two forms: serving a visit to a site became a metered cost that automated visitors can run up, and the main cost of delegating to a browser agent turned out to be my displaced input, not its compute. I have no evidence about wider effects, such as how labour is reallocated.</p>
+          <h3>Why does more capability not mean more human capability?</h3>
+          <p><span class="tagline">Open question.</span> An agent that cannot be interrupted, bounded or audited can leave a person less able to act, even as it does more. AgentLane and Pigeon are attempts to make authority narrow, visible and revocable. Nothing I have measured shows whether people actually stay in control.</p>
+          <h3>How do information asymmetries hold people back?</h3>
+          <p><span class="tagline">Partly documented.</span> The Cost Calculator makes the structure of LLM pricing visible, and Garden Finance asks whether finance can be learned by experience before terminology. The first is shipped; the second is a designed experiment that has not been run.</p>
+          <h3>Does any of it create economic value?</h3>
+          <p><span class="tagline">Not demonstrated.</span> The measured outcomes are reach (about 26,300 downloads of the calculator in six months) and one replay in which simulated origin invocations fell from 480 to 9. I claim no more than that.</p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="order">
+        <div class="section-head"><h2 class="section-title" id="order"><span class="idx">06</span>In the order it happened</h2></div>
+        <div class="prose"><p>Repository creation dates, not the dates of the ideas. Nobody should read a plan into them.</p></div>
+        <div data-ecosystem-extras="timeline"></div>
+      </section>
+
+      <section class="section" aria-labelledby="together">
+        <div class="section-head"><h2 class="section-title" id="together"><span class="idx">07</span>What the projects could do together</h2></div>
+        <div class="prose"><p>Combinations that do not exist yet. These are questions, not roadmap commitments.</p></div>
+        <div data-ecosystem-extras="potentials"></div>
+      </section>
+
+      <section class="section" aria-labelledby="next">
+        <div class="section-head"><h2 class="section-title" id="next"><span class="idx">08</span>Choosing what to work on next</h2></div>
+        <div class="prose prose--wide">
+          <p>The map is also a filter. A new project earns a place if it:</p>
+          <ol>
+            <li>names something that gets scarcer as intelligence gets cheaper;</li>
+            <li>can say in advance what result would show it failed;</li>
+            <li>relates to existing work in a way I can document, or exposes a gap on this map.</li>
+          </ol>
+          <p>The map’s thinnest places are the obvious ones to work on. <strong>Authority</strong> has no measurement at all. <strong>Legibility</strong> rests on one shipped tool and one unrun experiment. And the research that should anchor the whole thing, on cost inside the model, is not yet written up here.</p>
+        </div>
+      </section>
+
+      <section class="section" id="text" aria-labelledby="textv">
+        <div class="section-head"><h2 class="section-title" id="textv"><span class="idx">09</span>The same thing as text</h2></div>
+        <details class="prose prose--wide eco-text"><summary>Show the linear version</summary><div data-ecosystem-text></div></details>
+        <noscript><p class="empty">Each project essay lists its own role and relations. Start with <a href="/projects/">the project index</a>.</p></noscript>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer" id="site-footer"></footer>
+</body>
+</html>
