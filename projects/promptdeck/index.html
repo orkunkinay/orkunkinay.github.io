@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PromptDeck: a prompt library you own · Orkun Kınay</title>
+  <meta name="description" content="Reusable prompts end up scattered across chat histories and notes. PromptDeck keeps one local-first library and makes it available in the browser, the terminal and the editor.">
+  <link rel="canonical" href="https://orkunkinay.github.io/projects/promptdeck/">
+  <meta name="theme-color" content="#f6f4ee">
+  <meta property="og:site_name" content="Orkun Kınay">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="PromptDeck: a prompt library you own">
+  <meta property="og:description" content="Reusable prompts end up scattered across chat histories and notes. PromptDeck keeps one local-first library and makes it available in the browser, the terminal and the editor.">
+  <meta property="og:url" content="https://orkunkinay.github.io/projects/promptdeck/">
+  <meta property="og:image" content="https://orkunkinay.github.io/assets/img/og-default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="Orkun Kınay" href="/feed.xml">
+  <script src="/assets/js/theme.js"></script>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script type="module" src="/assets/js/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header"><noscript><div class="wrap"><a href="/">Orkun Kınay</a> · <a href="/archive/">Archive</a></div></noscript></header>
+  <main id="main" class="entry-page" data-entry="projects/promptdeck" tabindex="-1">
+    <div class="wrap">
+      <header class="page-head">
+        <p class="breadcrumb"><a href="/projects/">Projects</a> / PromptDeck</p>
+        <h1>PromptDeck</h1>
+        <p class="lede">Is a good prompt something you write, or something you own?</p>
+        <p class="question">Where should the instructions you have refined for an AI live?</p>
+      </header>
+      <div class="entry-meta" data-slot="meta"></div>
+      <div class="entry-layout">
+        <div data-toc-source>
+          <section class="entry-section" id="observation">
+            <h2>What I noticed</h2>
+            <div class="entry-section__body prose prose--wide">
+              <p>When a prompt finally works, it is a small piece of accumulated knowledge about how to get what you want from a model. Where does it go? Usually into a chat history, a notes app, or nowhere, and each AI product keeps its own private pile. Re-finding a prompt costs more than writing it again, so people write it again.</p>
+            </div>
+          </section>
+
+          <section class="entry-section" id="insight">
+            <h2>One library, wherever you work</h2>
+            <div class="entry-section__body prose prose--wide">
+              <p>PromptDeck treats prompts as personal assets: stored locally, versioned, portable. A single prompt model and backup format is shared across four surfaces:</p>
+              <ol class="chain">
+                <li><span class="claim">Browser</span> <span class="note">type <code>;;</code> in any text field to search and insert</span></li>
+                <li><span class="claim">Terminal</span> <span class="note">search, print and copy, with JSON output for scripts and agents</span></li>
+                <li><span class="claim">VS Code</span> <span class="note">manage and insert from the editor</span></li>
+                <li><span class="claim">Clipboard</span> <span class="note">paste into any native app</span></li>
+              </ol>
+              <p>There is no account, cloud or telemetry. The browser extension asks for two permissions, <code>storage</code> and <code>clipboardWrite</code>. Prompts have versions you can diff and restore, and variants addressed by suffix, such as <code>;;paper:short</code>.</p>
+            </div>
+          </section>
+
+          <section class="entry-section" id="evidence">
+            <h2>Evidence</h2>
+            <div class="entry-section__body prose prose--wide">
+              <p>It is published on the Chrome Web Store, and the repository documents the four surfaces and their shared backup format. I am not claiming usage numbers here: I have not measured them and the repository does not report any.</p>
+            </div>
+          </section>
+
+          <section class="entry-section" id="reading">
+            <h2>Why it might matter</h2>
+            <div class="entry-section__body prose prose--wide">
+              <p class="chain-note">Editorial reading. This is the smallest idea on this site and I am least sure of it.</p>
+              <p>If prompts become an accumulated personal asset, then where they live starts to matter in the way it matters for any asset: who can read them, whether they can move, and what it costs to leave. A local file in a documented format keeps the switching cost low. Whether people actually accumulate prompts this way is something I do not yet know.</p>
+            </div>
+          </section>
+
+          <section class="entry-section" id="links">
+            <h2>Links</h2>
+            <div class="entry-section__body prose prose--wide" data-slot="links"></div>
+          </section>
+
+        </div>
+        <nav class="toc" data-toc aria-label="Contents"></nav>
+      </div>
+      <nav class="pager" data-slot="pager" aria-label="More projects"></nav>
+    </div>
+  </main>
+  <footer class="site-footer" id="site-footer"></footer>
+</body>
+</html>

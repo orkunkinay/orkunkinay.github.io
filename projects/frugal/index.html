@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frugal: making coding agents financially aware · Orkun Kınay</title>
+  <meta name="description" content="Cost is a property of code, but we usually find out on the invoice. Frugal is an open-source agent skill that maps code to billable resources, models what changes with traffic, and gates spending before it happens.">
+  <link rel="canonical" href="https://orkunkinay.github.io/projects/frugal/">
+  <meta name="theme-color" content="#f6f4ee">
+  <meta property="og:site_name" content="Orkun Kınay">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Frugal: making coding agents financially aware">
+  <meta property="og:description" content="Cost is a property of code, but we usually find out on the invoice. Frugal is an open-source agent skill that maps code to billable resources, models what changes with traffic, and gates spending before it happens.">
+  <meta property="og:url" content="https://orkunkinay.github.io/projects/frugal/">
+  <meta property="og:image" content="https://orkunkinay.github.io/assets/img/og-default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="Orkun Kınay" href="/feed.xml">
+  <script src="/assets/js/theme.js"></script>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script type="module" src="/assets/js/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header"><noscript><div class="wrap"><a href="/">Orkun Kınay</a> · <a href="/archive/">Archive</a></div></noscript></header>
+  <main id="main" class="entry-page" data-entry="projects/frugal" tabindex="-1">
+    <div class="wrap">
+      <header class="page-head">
+        <p class="breadcrumb"><a href="/projects/">Projects</a> / Frugal</p>
+        <h1>Frugal</h1>
+        <p class="lede">Cost is a property of the code. Why do we only learn it from the invoice?</p>
+        <p class="question">Can a coding agent reason about money the way it already reasons about types and tests?</p>
+      </header>
+      <div class="entry-meta" data-slot="meta"></div>
+      <div class="entry-layout">
+        <div data-toc-source>
+          <section class="entry-section" id="observation">
+            <h2>What I noticed</h2>
+            <div class="entry-section__body prose prose--wide">
+              <p>Ambleout, an events catalogue on Vercel, exceeded its Fast Origin Transfer allowance: 18.46 GB against 10 GB. Nothing was broken. Every page worked. The code simply ran a server function for each visit to a listing page, and many of the visits were not from people.</p>
+              <p>Frugal later queried a week of production metrics. Three listing routes accounted for 93.6% of the bytes leaving the origin, and about 95% of CDN requests were cache misses. An earlier investigation in the application’s own repository named AI crawlers among the dominant visitors.</p>
+              <table>
+                <caption>Ambleout, 24–30 Nov 2026 (Vercel Observability)</caption>
+                <thead><tr><th scope="col">Listing route</th><th scope="col">Function invocations</th><th scope="col">Outbound origin bytes</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row"><code>/whats-on/[when]</code></th><td>238,706</td><td>8.93 GB</td></tr>
+                  <tr><th scope="row"><code>/category/[slug]</code></th><td>198,376</td><td>4.59 GB</td></tr>
+                  <tr><th scope="row"><code>/area/[slug]</code></th><td>126,800</td><td>4.78 GB</td></tr>
+                  <tr><th scope="row">Three routes together</th><td>563,882 (96.1%)</td><td>18.31 GB (93.6%)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="entry-section" id="question">
+            <h2>The question</h2>
+            <div class="entry-section__body prose prose--wide">
+              <p>Usage-based pricing quietly changes what a line of code is. A page that renders on demand is also a promise to pay, per visitor, for compute and bytes, to whoever turns up. The marginal cost of serving a visitor is no longer close to zero, and nobody who can send traffic is obliged to be a customer.</p>
+              <p>Engineers already ask a coding agent whether a change is correct and whether it is safe. Almost nobody asks whether it is <em>affordable at ten times the traffic</em>, partly because the answer sits in a billing console, weeks later, rather than in the code under review.</p>
+            </div>
+          </section>
+
+          <section class="entry-section" id="insight">
+            <h2>Make the equation explicit</h2>
+            <div class="entry-section__body prose prose--wide">
+              <p>An honest cost estimate is a conditional: <code>requests × miss fraction × bytes per origin response</code>. Frugal is built around writing that equation down, with its evidence and assumptions, rather than asserting a number. It is an Agent Skill, so an agent can use it, but every piece also runs standalone on the Python standard library with no network.</p>
+              <ol class="chain">
+                <li><span class="claim">Understand</span> <span class="note">scan code and git diffs for billable resources</span></li>
+                <li><span class="claim">Predict</span> <span class="note">per-path equations, dated prices, scenarios, forecasts</span></li>
+                <li><span class="claim">Prevent</span> <span class="note">policies for money, bytes and cache effectiveness, run in CI</span></li>
+                <li><span class="claim">Control</span> <span class="note">a generated guard that reserves budget before expensive work runs</span></li>
+              </ol>
+            </div>
+          </section>
+
+          <section class="entry-section" id="evidence">
+            <h2>Evidence</h2>
+            <div class="entry-section__body prose prose--wide">
+              <ul>
+                <li><strong>Detection.</strong> Nine labelled findings across two small repositories, no false positives. These are fixtures, so this is a regression signal, not a measure of accuracy in the wild.</li>
+                <li><strong>A model that was wrong.</strong> The warm-cache equation matched its synthetic replay. Reusing that estimate for a cold-key spike underestimated bytes by about 96%. An estimate is only as good as the regime it was fitted in.</li>
+                <li><strong>Reservation under contention.</strong> In a 12-thread test, 100 of 250 attempts were admitted under a 1,000-unit budget, with zero recorded overshoot.</li>
+                <li><strong>Ambleout replay.</strong> In an archived local replay of the site, a 561-request human workload went from 480 to 9 simulated origin invocations, and from 28.7 MB to 0.63 MB of origin transfer.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="entry-section" id="limits">
+            <h2>What this does not show</h2>
+            <div class="entry-section__body prose prose--wide">
+              <ul>
+                <li>The Ambleout savings come from a <strong>replay</strong>, not a live before-and-after. Production savings are unmeasured, and the site’s database egress was unavailable to the study.</li>
+                <li>The evidence does not identify how the application was written as the cause of the crawler load. It establishes where the meter moved.</li>
+                <li>No guard or billing change was applied to Ambleout by this study.</li>
+                <li>The central hypothesis, that explicit models plus deterministic policy checks beat a prose-only review, has comparative trials prepared and <strong>not yet run</strong>.</li>
+                <li>Several unrelated projects share the name; the repository’s research notes list them. Neighbouring tools such as Infracost and OpenCost solve adjacent problems and are meant to be used alongside it.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="entry-section" id="reading">
+            <h2>Why it might matter</h2>
+            <div class="entry-section__body prose prose--wide">
+              <p class="chain-note">Editorial reading.</p>
+              <p><strong>Cost belongs in the feedback loop.</strong> Compilers moved correctness from production to the editor, and tests moved regressions from users to CI. Money is a defect category that has not made that move for most small teams, and agents that write code quickly make the gap more expensive.</p>
+              <p><strong>An externality, hedged.</strong> If automated visitors can impose metered costs on a site that did not invite them, the burden falls on whoever runs it. Frugal does not argue about whether that is fair. It makes the exposure legible and lets the builder choose, for instance, between serving cached data and deferring optional work.</p>
+              <p><strong>A trade-off, not a fix.</strong> The case study compares four architectures for the same pages: dynamic on visit, shared cache, static with bounded dynamic filters, and published data filtered on the client. Each moves the cost somewhere else, to the CDN, to the client or to freshness. The tool’s job is to show that move, not hide it.</p>
+            </div>
+          </section>
+
+          <section class="entry-section" id="open">
+            <h2>Still open</h2>
+            <div class="entry-section__body prose prose--wide">
+              <ul>
+                <li>Does an explicit model change what an agent recommends, or only how confident it sounds? The trial that would tell is written but unrun.</li>
+                <li>How should an estimate express that it was fitted under one traffic regime and may not survive another?</li>
+                <li>When the budget runs out, should a system refuse, degrade or defer, and who decides?</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="entry-section" id="links">
+            <h2>Links</h2>
+            <div class="entry-section__body prose prose--wide" data-slot="links"></div>
+          </section>
+
+        </div>
+        <nav class="toc" data-toc aria-label="Contents"></nav>
+      </div>
+      <nav class="pager" data-slot="pager" aria-label="More projects"></nav>
+    </div>
+  </main>
+  <footer class="site-footer" id="site-footer"></footer>
+</body>
+</html>
