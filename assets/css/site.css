@@ -35,7 +35,7 @@
   --bg-sunk: #eeebe2;
   --text: #1b1a17;
   --text-soft: #55524a;
-  --text-faint: #8a867b;
+  --text-faint: #6c685e;
   --line: #d9d5c9;
   --accent: #c2410c;
   --accent-ink: #9a3412;
@@ -48,7 +48,7 @@
   --bg-sunk: #1a1a18;
   --text: #e9e6dd;
   --text-soft: #a9a598;
-  --text-faint: #77746a;
+  --text-faint: #8f8c80;
   --line: #2e2d29;
   --accent: #f0875a;
   --accent-ink: #f4a07c;
@@ -592,7 +592,7 @@ html.show-empty .entry-section__body:empty::before { content: "empty — add con
 /* 13. Demonstrations --------------------------------------------------------------------- */
 .demo { margin: var(--space-6) 0; padding: var(--space-5) 0; border-top: 2px solid var(--text); border-bottom: 1px solid var(--line); max-width: none; min-height: 14rem; }
 .demo__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-4); }
-.demo__head h3 { font-size: var(--step-1); }
+.demo__title { font-size: var(--step-1); font-weight: 600; line-height: 1.2; }
 .demo__kind { font-family: var(--font-mono); font-size: var(--step--2); text-transform: uppercase; letter-spacing: 0.06em; padding: 0.1rem 0.5rem; border: 1px solid var(--text-soft); color: var(--text-soft); }
 .demo__kind--measured { border-color: var(--accent); color: var(--accent-ink); }
 .demo__bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); margin-top: var(--space-4); }
@@ -722,3 +722,35 @@ input[type="range"] { width: 100%; accent-color: var(--accent); min-height: 2rem
 .fold { margin-top: var(--space-3); max-width: none; }
 .fold > summary { cursor: pointer; font-family: var(--font-mono); font-size: var(--step--1); color: var(--text-soft); padding-block: var(--space-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .fold[open] > summary { margin-bottom: var(--space-4); }
+
+.tag { display: inline-block; padding-block: 0.3rem; }
+.tags { gap: 0 var(--space-4); }
+
+/* Reserve each demo's height before it mounts, so the page does not jump. Measured values (rem). */
+[data-demo="agentlane"] { min-height: 54rem; }
+[data-demo="pigeon"] { min-height: 44rem; }
+[data-demo="frugal"] { min-height: 85rem; }
+[data-demo="calculator"] { min-height: 57rem; }
+[data-demo="promptdeck"] { min-height: 29rem; }
+[data-demo="unmasking"] { min-height: 42rem; }
+@media (min-width: 40rem) {
+  [data-demo="agentlane"] { min-height: 44rem; }
+  [data-demo="pigeon"] { min-height: 36rem; }
+  [data-demo="frugal"] { min-height: 68rem; }
+  [data-demo="calculator"] { min-height: 47rem; }
+  [data-demo="promptdeck"] { min-height: 26rem; }
+  [data-demo="unmasking"] { min-height: 37rem; }
+}
+@media (min-width: 62rem) {
+  [data-demo="agentlane"] { min-height: 35rem; }
+  [data-demo="pigeon"] { min-height: 29rem; }
+  [data-demo="frugal"] { min-height: 52rem; }
+  [data-demo="calculator"] { min-height: 38rem; }
+  [data-demo="promptdeck"] { min-height: 23rem; }
+  [data-demo="unmasking"] { min-height: 33rem; }
+}
+
+/* Space for JS-rendered chrome is reserved up front, so the first paint does not jump. */
+.site-header { min-height: 8.5rem; }
+@media (min-width: 40rem) { .site-header { min-height: 5rem; } }
+.entry-meta:empty { display: block; min-height: 3rem; }

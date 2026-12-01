@@ -105,3 +105,29 @@ Every edge needs a `kind`: `documented` (must cite a source `href`), `shared-set
 or `potential`. Never record an integration that does not exist. For a project page, add
 `<section class="entry-section" id="ecosystem">` with a `data-slot="ecosystem"` body, as in the
 existing essays. `node scripts/site.mjs check` validates node, layer and edge references.
+
+## Visual language and design decisions
+
+- **Colour means something.** Four hues, one per problem (cost, attention, authority, legibility), defined
+  as `--c-*` tokens and used in the hero gates, map bands, chips, pills and demos. The orange accent marks
+  interaction and measured evidence. Hatching means friction. A filled disc is an intention, a ring is an outcome.
+- **Line style means relation type**, never decoration: solid orange = documented, solid grey = same setting,
+  dashed = conceptual, dotted = potential. A moving dot shows the direction of influence.
+- **Each project has one line glyph** (`assets/js/glyphs.js`), reused in the hero, map, panel, lists and page
+  headers. Cross-document view transitions carry the clicked glyph to the next page where supported.
+- **Directions considered for the hero:** (1) an intention crossing four gates, chosen: it explains the thesis in
+  one image, reflows to a vertical path on mobile, and each gate can hold its projects; (2) an orbiting network of
+  project logos, rejected: it reads as a logo cloud and says nothing about relations; (3) a scroll-driven narrative,
+  rejected for hijacking scrolling. Scrolling only triggers the hero once; it can be replayed and is static under
+  `prefers-reduced-motion` or without JS.
+- **Demos are labelled `Measured` or `Illustration`.** Measured ones use only numbers from the repositories
+  (Ambleout bytes and replay, the 32.5 KB-per-render model, the README's price examples). Illustrations
+  (AgentLane, Pigeon, PromptDeck, unmasking) draw a mechanism and make no data claim.
+- **Demos are in `assets/js/demos.js`;** mount one with `<figure data-demo="name"></figure>`. Reserve its height in
+  the "Reserve each demo's height" CSS block so the page does not jump.
+
+### Performance budget
+
+No images, fonts or libraries were added. Budget: ≤ 30 KB gzipped JavaScript on the heaviest page, ≤ 12 KB gzipped
+CSS, layout shift < 0.1, Lighthouse accessibility/best-practices/SEO 100. `hero.js`, `demos.js` and `ecosystem.js`
+load only on pages that use them. Check shifts and scores after changing demos or header markup.

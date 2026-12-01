@@ -11,7 +11,7 @@ const num = (n) => Math.round(n).toLocaleString('en-GB');
 function frame(el, { kind, title, controls = '', body, caption, alt }) {
   el.classList.add('demo');
   el.innerHTML = `
-    <div class="demo__head"><span class="demo__kind demo__kind--${kind.toLowerCase()}">${kind}</span><h3>${title}</h3></div>
+    <div class="demo__head"><span class="demo__kind demo__kind--${kind.toLowerCase()}">${kind}</span><p class="demo__title">${title}</p></div>
     ${controls ? `<div class="demo__bar">${controls}</div>` : ''}
     <div class="demo__body">${body}</div>
     <figcaption class="demo__caption">${caption}</figcaption>
@@ -126,15 +126,15 @@ function frugal(el) {
   frame(el, {
     kind: 'Measured', title: 'Where the bytes went, and what a different design changes',
     body: `
-      <h4 class="demo__sub">1 · One week of Ambleout (24–30 Nov 2026), origin bytes in GB</h4>
+      <p class="demo__sub">1 · One week of Ambleout (24–30 Nov 2026), origin bytes in GB</p>
       <div class="hbs">${routes.map(([l, v], i) => bar(`<code>${l}</code>`, v, 20, i < 3 ? 'is-hot' : '', `${v.toFixed(2)} GB`)).join('')}</div>
       <p class="demo__note">Three listing routes carried 93.6% of the origin bytes. About 95% of CDN requests were cache misses.</p>
-      <h4 class="demo__sub">2 · The same site under two designs. Move the traffic.</h4>
+      <p class="demo__sub">2 · The same site under two designs. Move the traffic.</p>
       <div class="ctl"><label>Visits per month <output data-vo></output><input type="range" min="0" max="100" value="50" data-visits aria-label="Visits per month"></label>
       <label>Share still rendered dynamically in the static-first design <output data-so></output><input type="range" min="0" max="100" value="10" data-share aria-label="Dynamic share"></label></div>
       <div class="hbs hbs--model" data-model></div>
       <p class="demo__note" data-insight></p>
-      <h4 class="demo__sub">3 · Replayed locally: origin transfer before and after, MB</h4>
+      <p class="demo__sub">3 · Replayed locally: origin transfer before and after, MB</p>
       <div class="pairs">${replay.map(([l, a, b]) => `<div class="pair"><span class="hb__l">${l}</span><span class="pair__bars"><i class="is-before" style="width:${(a / 30) * 100}%"></i><i class="is-after" style="width:${Math.max(1, (b / 30) * 100)}%"></i></span><span class="hb__v">${a} → ${b}</span></div>`).join('')}</div>`,
     caption: 'Parts 1 and 3 are measured and come from Frugal’s Ambleout case study; part 3 is an archived local replay, not a live before-and-after. Part 2 is the case study’s own conditional model: visits × share dynamic × 32.5 KB per render, plus 3,000 regenerations, which reproduces its 2.05 GB and 19.60 GB figures. It ignores every other meter. The 10 GB line is the allowance in Ambleout’s incident.',
     alt: 'Three charts. Three listing routes account for 93.6 percent of Ambleout’s origin bytes. A model shows that at 600,000 visits an all-dynamic design sends about 19.5 GB while a static-first design sends about 2.05 GB; at 6 million visits the static-first design reaches about 19.6 GB. A local replay shows origin transfer falling from tens of megabytes to under one.',
