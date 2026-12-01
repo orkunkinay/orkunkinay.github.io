@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgentLane: sharing a browser with an AI agent · Orkun Kınay</title>
+  <meta name="description" content="Why should delegating work to an AI agent mean surrendering your own browser? AgentLane gives the agent its own lane inside your logged-in Chrome, and records where that stops working.">
+  <link rel="canonical" href="https://orkunkinay.github.io/projects/agentlane/">
+  <meta name="theme-color" content="#f6f4ee">
+  <meta property="og:site_name" content="Orkun Kınay">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="AgentLane: sharing a browser with an AI agent">
+  <meta property="og:description" content="Why should delegating work to an AI agent mean surrendering your own browser? AgentLane gives the agent its own lane inside your logged-in Chrome, and records where that stops working.">
+  <meta property="og:url" content="https://orkunkinay.github.io/projects/agentlane/">
+  <meta property="og:image" content="https://orkunkinay.github.io/assets/img/og-default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="Orkun Kınay" href="/feed.xml">
+  <script src="/assets/js/theme.js"></script>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script type="module" src="/assets/js/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header"><noscript><div class="wrap"><a href="/">Orkun Kınay</a> · <a href="/archive/">Archive</a></div></noscript></header>
+  <main id="main" class="entry-page" data-entry="projects/agentlane" tabindex="-1">
+    <div class="wrap">
+      <header class="page-head">
+        <p class="breadcrumb"><a href="/projects/">Projects</a> / AgentLane</p>
+        <h1>AgentLane</h1>
+        <p class="lede">Why should delegating work to an AI agent mean surrendering my own browser?</p>
+        <p class="question">Can a person and an agent share one Chrome profile without taking turns?</p>
+      </header>
+      <div class="entry-meta" data-slot="meta"></div>
+      <div class="entry-layout">
+        <div data-toc-source>
+          <section class="entry-section" id="observation">
+            <h2>What I noticed</h2>
+            <div class="entry-section__body prose prose--wide">
+              <p>A laptop has one pointer and one keyboard focus. An agent that drives a browser the way I do needs both, so when it clicks, I cannot type. The usual ways out each give something up: run the agent in a clean browser profile where it is signed in to nothing I care about; copy my sessions into it, which is a security problem; or sit still and watch.</p>
+              <p>The cost of delegating, in other words, is not only the agent’s compute. It is my own afternoon, handed over to the thing I delegated to.</p>
+            </div>
+          </section>
+
+          <section class="entry-section" id="insight">
+            <h2>The separation</h2>
+            <div class="entry-section__body prose prose--wide">
+              <p>What the agent needs from my browser is my <em>logged-in state</em>. What it collides with is my <em>input channel</em>. Those two things are separable.</p>
+              <p>AgentLane is a Chrome extension and a local MCP server built on that separation. The agent works in its own window inside my existing profile, so it is already signed in, with real screenshots, clicks, scrolling and typing delivered to its own tabs rather than through the operating system’s shared input. No profile is copied and no cookies are exported.</p>
+              <figure class="shot">
+                <img src="/assets/img/agentlane/how-agentlane-works.svg" width="1200" height="500" loading="lazy" alt="Diagram: the person’s keyboard and mouse control the usual Chrome window; the agent uses screenshots and tab-targeted input in a separate window; both share one Chrome profile.">
+                <figcaption>fig. 1 · One profile, two input channels. Adapted from the project’s own diagram.</figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <section class="entry-section" id="evidence">
+            <h2>Evidence</h2>
+            <div class="entry-section__body prose prose--wide">
+              <p>The repository keeps a dated evidence log, including the runs that failed. Three entries carry most of the weight:</p>
+              <table>
+                <thead><tr><th scope="col">Test</th><th scope="col">What happened</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Real extension API, disposable Chrome</th><td>A synthetic HttpOnly session set in a “human” tab was recognised by the server from the agent’s tab, with no cookie value read or exported. Thirty interleaved rounds left the human tab’s typed text intact.</td></tr>
+                  <tr><th scope="row">Headed macOS, key events</th><td><strong>Failure.</strong> A single Tab key event moved window focus from the human window to the agent’s. Monitoring only the frontmost process would have missed it. Tab was removed from the production toolset.</td></tr>
+                  <tr><th scope="row">Normal Chrome 157, signed in</th><td>138 workflow rounds and 2,208 tool calls in 120.7 seconds, including an existing Google sign-in check. The person using the browser reported no interference.</td></tr>
+                </tbody>
+              </table>
+              <p>The second row is the one I would point to. The assumption that keyboard events aimed at one tab leave window focus alone was reasonable, and it was wrong.</p>
+            </div>
+          </section>
+
+          <section class="entry-section" id="limits">
+            <h2>What this does not show</h2>
+            <div class="entry-section__body prose prose--wide">
+              <ul>
+                <li>It is experimental. The tested path is macOS with Chrome 134 or newer; Windows is unsupported and Linux is unverified.</li>
+                <li>Native dialogs, popups, individual Space transitions and arbitrary websites are not universally isolated.</li>
+                <li>The long run involved one person and one machine.</li>
+                <li>It is not the first attempt. An Apache-2.0 project with a similar aim and an open Playwright issue predate it, and the evidence log records “no novelty claim”.</li>
+                <li>Chrome’s debugger permission is broad even though the tools AgentLane exposes are narrow. Screenshots can contain private information and reach whichever AI provider you use.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="entry-section" id="reading">
+            <h2>Why it might matter</h2>
+            <div class="entry-section__body prose prose--wide">
+              <p class="chain-note">Editorial reading. Nothing here measures productivity.</p>
+              <p><strong>An economic reading.</strong> A pointer and a keyboard focus are rival goods: one use excludes another. While they are shared, delegation has an opportunity cost that grows with how much I delegate. Giving the agent a separate channel turns part of that contested resource into two uncontested ones, so the cost of the separable part falls towards zero. The part that cannot be separated, such as native dialogs, keeps its cost.</p>
+              <p><strong>A question about authority.</strong> The agent acts as me, with my logins. So the interesting design question is less how capable it can be than how <em>narrow, visible and revocable</em> its authority is. In the 0.2.0 source the agent can only touch tabs it owns, human tab IDs are rejected, and after a worker crash the lane starts under <em>human</em> control and needs an explicit hand-back. When state is uncertain, it fails closed rather than guessing.</p>
+            </div>
+          </section>
+
+          <section class="entry-section" id="open">
+            <h2>Still open</h2>
+            <div class="entry-section__body prose prose--wide">
+              <ul>
+                <li>Can the boundary be made complete, or only made honest about where it ends?</li>
+                <li>When an agent’s worker dies mid-task, who should own the tab? 0.2.0 answers “the human”, which is safe but not always convenient.</li>
+                <li>How much authority should a person hand to an agent that uses their real accounts, and how would they know it stayed within bounds?</li>
+              </ul>
+              <p>The store listing is at 0.1.1. The 0.2.0 work (multi-client scheduling, recovery, human takeover) is unreleased source.</p>
+            </div>
+          </section>
+
+          <section class="entry-section" id="technical">
+            <h2>Technical detail</h2>
+            <div class="entry-section__body prose prose--wide">
+              <details>
+                <summary>How it is built</summary>
+                <p>A Chrome extension drives tabs through <code>chrome.debugger</code>. A Chrome-launched native messaging host talks to the MCP server over an owner-only local Unix socket; no debugging TCP port is opened. Each MCP client gets host-assigned routing identities, never tab IDs. Per-owner queues let input on independent tabs overlap, while screenshots share one FIFO mutex because the lane window shows one tab at a time. A kernel-held SQLite transaction elects a single broker. The evidence log, coordination notes and failure analysis live in the repository’s <code>docs/</code> folder.</p>
+              </details>
+            </div>
+          </section>
+
+          <section class="entry-section" id="links">
+            <h2>Links</h2>
+            <div class="entry-section__body prose prose--wide" data-slot="links"></div>
+          </section>
+
+        </div>
+        <nav class="toc" data-toc aria-label="Contents"></nav>
+      </div>
+      <nav class="pager" data-slot="pager" aria-label="More projects"></nav>
+    </div>
+  </main>
+  <footer class="site-footer" id="site-footer"></footer>
+</body>
+</html>

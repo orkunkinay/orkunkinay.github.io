@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pigeon: staying in the loop with a coding agent · Orkun Kınay</title>
+  <meta name="description" content="A coding agent is working on your computer and you are somewhere else. Pigeon connects a running Codex session to Slack, so you can steer and approve without going back to the terminal.">
+  <link rel="canonical" href="https://orkunkinay.github.io/projects/pigeon/">
+  <meta name="theme-color" content="#f6f4ee">
+  <meta property="og:site_name" content="Orkun Kınay">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Pigeon: staying in the loop with a coding agent">
+  <meta property="og:description" content="A coding agent is working on your computer and you are somewhere else. Pigeon connects a running Codex session to Slack, so you can steer and approve without going back to the terminal.">
+  <meta property="og:url" content="https://orkunkinay.github.io/projects/pigeon/">
+  <meta property="og:image" content="https://orkunkinay.github.io/assets/img/og-default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="Orkun Kınay" href="/feed.xml">
+  <script src="/assets/js/theme.js"></script>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script type="module" src="/assets/js/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header"><noscript><div class="wrap"><a href="/">Orkun Kınay</a> · <a href="/archive/">Archive</a></div></noscript></header>
+  <main id="main" class="entry-page" data-entry="projects/pigeon" tabindex="-1">
+    <div class="wrap">
+      <header class="page-head">
+        <p class="breadcrumb"><a href="/projects/">Projects</a> / Pigeon</p>
+        <h1>Pigeon</h1>
+        <p class="lede">What if the agent could tap me on the shoulder, and I could answer from anywhere?</p>
+        <p class="question">How do you stay in charge of an agent without watching it?</p>
+      </header>
+      <div class="entry-meta" data-slot="meta"></div>
+      <div class="entry-layout">
+        <div data-toc-source>
+          <section class="entry-section" id="observation">
+            <h2>What I noticed</h2>
+            <div class="entry-section__body prose prose--wide">
+              <p>A coding agent spends most of its time doing something I do not need to see, and a small part of it needing something only I can give: approval to run a command, an answer to a question, a decision between two ways forward. Between those moments it stalls, or I stay tethered to the terminal in case it does.</p>
+              <p>Both are a waste, of a different scarce thing. A stalled agent wastes its own working time. A tethered person wastes attention that could go anywhere else.</p>
+            </div>
+          </section>
+
+          <section class="entry-section" id="insight">
+            <h2>Join the session, do not replace it</h2>
+            <div class="entry-section__body prose prose--wide">
+              <p>The obvious route is a new agent that happens to live in chat. Pigeon takes the less obvious one: it attaches to the Codex session that is <em>already running</em> through Codex’s shared local daemon, and lets a Slack conversation steer that same session. It does not launch a replacement model and does not scrape the terminal.</p>
+              <p>That matters because the session is where the context is. A new agent in Slack would have to be told everything again.</p>
+              <pre><code>You → Slack DM → Pigeon on your Mac → existing Codex daemon
+                                         ↕
+                                your original Codex session</code></pre>
+              <p>Pigeon is also deliberately quiet. Routine progress stays out of Slack. Questions to the human, meaningful failures, completed turns and anything I explicitly asked to hear about get through. In effect it is a small attention budget: the agent can spend my attention only on things that need it.</p>
+            </div>
+          </section>
+
+          <section class="entry-section" id="evidence">
+            <h2>Evidence</h2>
+            <div class="entry-section__body prose prose--wide">
+              <p>The tests used a real Codex runtime and a real Slack app on macOS (Codex CLI 0.169.0). They are written up in the repository, with their limits.</p>
+              <table>
+                <thead><tr><th scope="col">Question</th><th scope="col">Result</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Is it the same session?</th><td>Passed. A context marker, a marker injected mid-turn and a marker sent from Slack were all recalled by the original worker.</td></tr>
+                  <tr><th scope="row">Can I steer a running turn?</th><td>Passed. An instruction sent from Slack entered the original active turn.</td></tr>
+                  <tr><th scope="row">Can I approve a command?</th><td>Passed for a one-time approve or deny of a harmless command; the original turn then completed.</td></tr>
+                  <tr><th scope="row">Can I attach a second app server instead?</th><td>No. Codex refused with “already has an active writer”, and no lock was bypassed.</td></tr>
+                  <tr><th scope="row">How fast is it?</th><td>About 1.4 s from Slack message to delivery acknowledgement, and about 8.3 s to the agent’s final reply, which includes the model doing the work. One conversation on one machine, not a latency claim.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="entry-section" id="limits">
+            <h2>What this does not show</h2>
+            <div class="entry-section__body prose prose--wide">
+              <ul>
+                <li>It is a working preview for macOS, and the package is not published to npm.</li>
+                <li>It depends on Codex’s daemon protocol, which is itself experimental. Recovery after a Codex daemon restart, and sleep or network loss, are untested.</li>
+                <li>Several sessions are routed to separate Slack threads, and routing rules are regression-tested, but no misrouting rate at scale is claimed.</li>
+                <li>File-change and broad permission approvals, multi-question forms and Windows or Linux are unsupported.</li>
+                <li>It adds no hosted service or extra model account, but Codex’s own usage is still paid for.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="entry-section" id="reading">
+            <h2>Why it might matter</h2>
+            <div class="entry-section__body prose prose--wide">
+              <p class="chain-note">Editorial reading.</p>
+              <p><strong>Attention is the scarce input.</strong> As agents get cheaper to run, the constraint moves from the agent’s work to the human’s availability to direct it. A tool like this is a bet that most of the value is in making that availability <em>asynchronous</em>.</p>
+              <p><strong>Oversight has a shape.</strong> Pigeon refuses by default to guess: when several sessions are live it asks which one you mean, and a message that triggered a selector is not sent until you resend it. Only the paired Slack user in a direct message is accepted. These are small decisions, but they are where “the human is in the loop” becomes something concrete.</p>
+            </div>
+          </section>
+
+          <section class="entry-section" id="open">
+            <h2>Still open</h2>
+            <div class="entry-section__body prose prose--wide">
+              <ul>
+                <li>Does approving a command from a phone preserve oversight, or only its appearance? A tap is cheaper than reading, and cheap approvals tend to become habitual. I have no data on this.</li>
+                <li>What should an agent be allowed to ask a human, and how often, before it becomes the interruption it was meant to prevent?</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="entry-section" id="links">
+            <h2>Links</h2>
+            <div class="entry-section__body prose prose--wide" data-slot="links"></div>
+          </section>
+
+        </div>
+        <nav class="toc" data-toc aria-label="Contents"></nav>
+      </div>
+      <nav class="pager" data-slot="pager" aria-label="More projects"></nav>
+    </div>
+  </main>
+  <footer class="site-footer" id="site-footer"></footer>
+</body>
+</html>
