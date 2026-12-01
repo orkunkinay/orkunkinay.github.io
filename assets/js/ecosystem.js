@@ -266,7 +266,7 @@ function renderRole(el, eco, data) {
   const node = eco.nodes.find((n) => n.entry === id);
   if (!node) { el.closest('section')?.setAttribute('hidden', ''); return; }
   const head = document.querySelector('.page-head h1');
-  if (head && !head.querySelector('.glyph')) head.insertAdjacentHTML('afterbegin', `<span class="head-glyph" style="view-transition-name: project-glyph" data-layer="${node.layer}">${glyph(node.id)}</span>`);
+  if (head && !head.querySelector('.glyph, img')) head.insertAdjacentHTML('afterbegin', `<span class="head-glyph" style="view-transition-name: project-glyph" data-layer="${node.layer}">${glyph(node.id)}</span>`);
   const nodes = byId(eco);
   const layers = [node.layer, ...(node.also ?? [])].map((l) => eco.layers.find((x) => x.id === l));
   const rels = relations(eco, node.id);

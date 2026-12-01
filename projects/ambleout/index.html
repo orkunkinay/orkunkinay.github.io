@@ -30,7 +30,7 @@
     <div class="wrap">
       <header class="page-head">
         <p class="breadcrumb"><a href="/projects/">Projects</a> / AmbleOut</p>
-        <h1>AmbleOut</h1>
+        <h1 class="h1-brand"><img class="lm-color" src="/assets/img/ambleout/ambleout-lockup-color.svg" width="544" height="134" alt="AmbleOut"><img class="lm-dark" src="/assets/img/ambleout/ambleout-lockup-dark.svg" width="544" height="134" alt=""></h1>
         <p class="lede">What if a city’s social life were indexed by reading what organisers already publish, instead of asking them to list it again?</p>
         <p class="question">Can an agent do the legwork of discovery without taking what it was not offered?</p>
       </header>
@@ -81,7 +81,7 @@
           <section class="entry-section" id="discovery">
             <h2>Source discovery that improves itself</h2>
             <div class="entry-section__body prose prose--wide">
-              <p>Finding events is only half the job. The harder question is finding <em>sources</em>: which organisers exist, and how to read each one. Each day the system audits where it is thin, using a grid of 23 neighbourhoods by 20 categories. It turns the gaps into research tasks, sends the agent after them, and measures what each source actually adds.</p>
+              <p>Finding events is only half the job. The harder question is finding <em>sources</em>: which organisers exist, and how to read each one. Each day the system audits where it is thin, using a grid of neighbourhoods by categories. It turns the gaps into research tasks, sends the agent after them, and measures what each source actually adds.</p>
               <p>I use <strong>recursive self-improvement</strong> in a deliberately narrow sense: the discovery process proposes and tests improvements to its own collection abilities, and a gate decides whether it may use them. For example, the agent wrote a parser for one source, and server-side checks tested it before it counted. The design then compares three strategies against the same independently validated sample.</p>
               <figure data-demo="strategies"></figure>
               <noscript><p class="notice">Three strategies are compared: fixed sources, adaptive discovery that follows one reviewed link, and recursive improvement that adopts independently approved new capabilities.</p></noscript>
@@ -93,10 +93,10 @@
             <h2>Evidence</h2>
             <div class="entry-section__body prose prose--wide">
               <ul>
-                <li><strong>A registry that grew.</strong> On 25 November the registry held 258 sources, 26 active, up from 158 and 21. Of the extra 100 entries, 99 are reviewed research records and one was created by the agent during a run. They are not 100 integrations.</li>
-                <li><strong>An agent that found its own bugs.</strong> In real runs it activated new sources and reported three bugs in AmbleOut’s own code, all since fixed with tests.</li>
-                <li><strong>An independent audit that was not flattering.</strong> On a small frozen community sample, none of seven independently found events matched exactly (recall 0 of 7), while all six sampled catalogue entries checked out (precision 6 of 6). The protected score for that scope was 51.46 out of 100. Afterwards five of those seven were added.</li>
-                <li><strong>A measured pair.</strong> On one museum source, fixed collection used two requests (3.5 s) and published the exhibition. Adaptive collection followed one observed link, used four requests (9.4 s) and also published a timed audio-described visit.</li>
+                <li><strong>A registry that grew.</strong> The list of known sources has grown much faster than the list of active ones. Most new entries are reviewed research leads, not integrations.</li>
+                <li><strong>An agent that found its own bugs.</strong> In real runs it activated new sources and reported real bugs in AmbleOut’s own code, all since fixed with tests.</li>
+                <li><strong>An independent audit that was not flattering.</strong> On a small frozen community sample, none of the independently found events matched exactly, while every sampled catalogue entry checked out. That is a recall problem, not a precision one. Most of those events were added afterwards.</li>
+                <li><strong>A measured pair.</strong> On one museum source, fixed collection published the exhibition. Adaptive collection followed one observed link, spent more requests and time, and also published a timed audio-described visit.</li>
               </ul>
             </div>
           </section>
@@ -105,7 +105,7 @@
             <h2>What this does not show</h2>
             <div class="entry-section__body prose prose--wide">
               <ul>
-                <li>There is no evidence that AmbleOut knows more events than the conventional platforms. An independent, novelty-biased comparison found most sampled events missing (15 of 19 samples), and that sample says nothing about citywide recall.</li>
+                <li>There is no evidence that AmbleOut knows more events than the conventional platforms. An independent, novelty-biased comparison found most of its sampled events missing, and that sample says nothing about citywide recall.</li>
                 <li><strong>The recursive arm has not had a live result.</strong> Its gates and recovery have been verified on synthetic fixtures. The three-way trial has not been run on real sources, so I cannot yet say recursion beats adaptive discovery.</li>
                 <li>Saturation has not been shown: later research passes still found many new leads, and the unknown size of the city means no completeness percentage is claimed.</li>
                 <li>Blind spots are real: restricted social platforms, posters and newsletters, and private or offline announcements cannot legitimately be indexed.</li>

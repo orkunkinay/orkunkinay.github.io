@@ -129,7 +129,7 @@
       "featured": true,
       "headline": "Cost is a property of the code. Why do we only learn it from the invoice?",
       "summary": "An agent skill that maps code to billable resources, models what changes with traffic and gates spending first. Built around a real overage on a real site.",
-      "stat": "Ambleout: 93.6% of origin bytes from three routes",
+      "stat": "AmbleOut: 93.6% of origin bytes from three routes",
       "tags": [
         "cost-of-intelligence",
         "agents",

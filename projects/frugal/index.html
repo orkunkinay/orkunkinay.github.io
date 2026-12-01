@@ -43,10 +43,10 @@
           <section class="entry-section" id="observation">
             <h2>What I noticed</h2>
             <div class="entry-section__body prose prose--wide">
-              <p>Ambleout, an events catalogue on Vercel, exceeded its Fast Origin Transfer allowance: 18.46 GB against 10 GB. Nothing was broken. Every page worked. The code simply ran a server function for each visit to a listing page, and many of the visits were not from people.</p>
+              <p>AmbleOut, an events catalogue on Vercel, exceeded its Fast Origin Transfer allowance: 18.46 GB against 10 GB. Nothing was broken. Every page worked. The code simply ran a server function for each visit to a listing page, and many of the visits were not from people.</p>
               <p>Frugal later queried a week of production metrics. Three listing routes accounted for 93.6% of the bytes leaving the origin, and about 95% of CDN requests were cache misses. An earlier investigation in the application’s own repository named AI crawlers among the dominant visitors.</p>
               <table>
-                <caption>Ambleout, 24–30 Nov 2026 (Vercel Observability)</caption>
+                <caption>AmbleOut, 24–30 Nov 2026 (Vercel Observability)</caption>
                 <thead><tr><th scope="col">Listing route</th><th scope="col">Function invocations</th><th scope="col">Outbound origin bytes</th></tr></thead>
                 <tbody>
                   <tr><th scope="row"><code>/whats-on/[when]</code></th><td>238,706</td><td>8.93 GB</td></tr>
@@ -86,7 +86,7 @@
                 <li><strong>Detection.</strong> Nine labelled findings across two small repositories, no false positives. These are fixtures, so this is a regression signal, not a measure of accuracy in the wild.</li>
                 <li><strong>A model that was wrong.</strong> The warm-cache equation matched its synthetic replay. Reusing that estimate for a cold-key spike underestimated bytes by about 96%. An estimate is only as good as the regime it was fitted in.</li>
                 <li><strong>Reservation under contention.</strong> In a 12-thread test, 100 of 250 attempts were admitted under a 1,000-unit budget, with zero recorded overshoot.</li>
-                <li><strong>Ambleout replay.</strong> In an archived local replay of the site, a 561-request human workload went from 480 to 9 simulated origin invocations, and from 28.7 MB to 0.63 MB of origin transfer.</li>
+                <li><strong>AmbleOut replay.</strong> In an archived local replay of the site, a 561-request human workload went from 480 to 9 simulated origin invocations, and from 28.7 MB to 0.63 MB of origin transfer.</li>
               </ul>
             </div>
           </section>
@@ -95,9 +95,9 @@
             <h2>What this does not show</h2>
             <div class="entry-section__body prose prose--wide">
               <ul>
-                <li>The Ambleout savings come from a <strong>replay</strong>, not a live before-and-after. Production savings are unmeasured, and the site’s database egress was unavailable to the study.</li>
+                <li>The AmbleOut savings come from a <strong>replay</strong>, not a live before-and-after. Production savings are unmeasured, and the site’s database egress was unavailable to the study.</li>
                 <li>The evidence does not identify how the application was written as the cause of the crawler load. It establishes where the meter moved.</li>
-                <li>No guard or billing change was applied to Ambleout by this study.</li>
+                <li>No guard or billing change was applied to AmbleOut by this study.</li>
                 <li>The central hypothesis, that explicit models plus deterministic policy checks beat a prose-only review, has comparative trials prepared and <strong>not yet run</strong>.</li>
                 <li>Several unrelated projects share the name; the repository’s research notes list them. Neighbouring tools such as Infracost and OpenCost solve adjacent problems and are meant to be used alongside it.</li>
               </ul>

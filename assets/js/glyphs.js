@@ -15,9 +15,12 @@ const G = {
   ambleout: '<path d="M12 21s6-5.5 6-10a6 6 0 10-12 0c0 4.5 6 10 6 10z"/><circle cx="12" cy="11" r="2"/>',
 };
 
-export const glyph = (id, cls = '') => G[id]
+/* AmbleOut has a real brand mark; use it instead of a line glyph (light and dark variants swap with the theme). */
+const LOGO = (cls) => `<span class="logo-mark ${cls}" aria-hidden="true"><img class="lm-color" src="/assets/img/ambleout/ambleout-symbol-color.svg" width="24" height="24" alt="" loading="lazy" decoding="async"><img class="lm-dark" src="/assets/img/ambleout/ambleout-symbol-dark.svg" width="24" height="24" alt="" loading="lazy" decoding="async"></span>`;
+
+export const glyph = (id, cls = '') => (id === 'ambleout' ? LOGO(cls) : G[id]
   ? `<svg class="glyph ${cls}" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${G[id]}</svg>`
-  : '';
+  : '');
 
 export function mountGlyphs(root = document) {
   root.querySelectorAll('[data-glyph]').forEach((el) => { if (!el.firstChild) el.innerHTML = glyph(el.dataset.glyph); });

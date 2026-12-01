@@ -121,7 +121,7 @@ existing essays. `node scripts/site.mjs check` validates node, layer and edge re
   rejected for hijacking scrolling. Scrolling only triggers the hero once; it can be replayed and is static under
   `prefers-reduced-motion` or without JS.
 - **Demos are labelled `Measured` or `Illustration`.** Measured ones use only numbers from the repositories
-  (Ambleout bytes and replay, the 32.5 KB-per-render model, the README's price examples). Illustrations
+  (AmbleOut bytes and replay, the 32.5 KB-per-render model, the README's price examples). Illustrations
   (AgentLane, Pigeon, PromptDeck, unmasking) draw a mechanism and make no data claim.
 - **Demos are in `assets/js/demos.js`;** mount one with `<figure data-demo="name"></figure>`. Reserve its height in
   the "Reserve each demo's height" CSS block so the page does not jump.

@@ -804,3 +804,21 @@ input[type="range"] { width: 100%; accent-color: var(--accent); min-height: 2rem
 [data-demo="sources"] { min-height: 40rem; } [data-demo="strategies"] { min-height: 40rem; }
 @media (min-width: 52rem) { [data-demo="sources"] { min-height: 30rem; } [data-demo="strategies"] { min-height: 27rem; } }
 .breadcrumb a { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+
+/* AmbleOut brand mark: the real logo, in light and dark variants */
+.logo-mark { display: inline-flex; width: 1.25em; height: 1.25em; flex: none; vertical-align: -0.25em; }
+.logo-mark img { display: block; width: 100%; height: 100%; }
+.logo-mark .lm-dark, .h1-brand .lm-dark { display: none; }
+:root[data-theme="dark"] .lm-color { display: none; }
+:root[data-theme="dark"] .lm-dark { display: block; }
+/* on inverted surfaces (a selected chip) the pairing flips */
+:root[data-theme="light"] .chip[aria-pressed="true"] .lm-color { display: none; }
+:root[data-theme="light"] .chip[aria-pressed="true"] .lm-dark { display: block; }
+:root[data-theme="dark"] .chip[aria-pressed="true"] .lm-dark { display: none; }
+:root[data-theme="dark"] .chip[aria-pressed="true"] .lm-color { display: block; }
+.h1-brand { line-height: 1; }
+.h1-brand img { height: clamp(2.6rem, 2rem + 3vw, 4.2rem); width: auto; }
+.chip .logo-mark { width: 1.1rem; height: 1.1rem; }
+.glyph--lg.logo-mark, .logo-mark.glyph--lg { width: 1.6rem; height: 1.6rem; vertical-align: -0.3em; }
+.entry__name .logo-mark { width: 1.2rem; height: 1.2rem; }
+.gate__projects .logo-mark { width: 1.15rem; height: 1.15rem; }

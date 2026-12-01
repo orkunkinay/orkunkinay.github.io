@@ -204,7 +204,7 @@
       "to": "frugal",
       "kind": "documented",
       "short": "the case it is tested on",
-      "flow": "Ambleout’s real overage, with route-level metrics, became the case Frugal’s replay and policy gate are tested on.",
+      "flow": "AmbleOut’s real overage, with route-level metrics, became the case Frugal’s replay and policy gate are tested on.",
       "source": "Frugal, docs/ambleout.md",
       "href": "https://github.com/orkunkinay/frugal/blob/main/docs/ambleout.md"
     },
@@ -305,7 +305,7 @@
       "steps": [
         {
           "stage": "observe",
-          "text": "Ambleout exceeded its Fast Origin Transfer allowance: 18.46 GB against 10 GB.",
+          "text": "AmbleOut exceeded its Fast Origin Transfer allowance: 18.46 GB against 10 GB.",
           "documented": true
         },
         {
@@ -480,7 +480,7 @@
     },
     {
       "when": "24–30 Nov 2026",
-      "what": "Ambleout observation window used in Frugal’s case study (the site’s own source discovery is documented separately).",
+      "what": "AmbleOut observation window used in Frugal’s case study (the site’s own source discovery is documented separately).",
       "node": "ambleout"
     },
     {
