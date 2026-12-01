@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ideas and open questions · Orkun Kınay</title>
+  <meta name="description" content="How the projects connect, the questions they leave open, and the small instruments in between.">
+  <link rel="canonical" href="https://orkunkinay.github.io/ideas/">
+  <meta name="theme-color" content="#f6f4ee">
+  <meta property="og:site_name" content="Orkun Kınay">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ideas and open questions">
+  <meta property="og:description" content="How the projects connect, the questions they leave open, and the small instruments in between.">
+  <meta property="og:url" content="https://orkunkinay.github.io/ideas/">
+  <meta property="og:image" content="https://orkunkinay.github.io/assets/img/og-default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="Orkun Kınay" href="/feed.xml">
+  <script src="/assets/js/theme.js"></script>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script type="module" src="/assets/js/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header"><noscript><div class="wrap"><a href="/">Orkun Kınay</a> · <a href="/archive/">Archive</a></div></noscript></header>
+  <main id="main" tabindex="-1">
+    <div class="wrap">
+      <header class="page-head">
+        <h1>Ideas and open questions</h1>
+        <p class="lede">The projects look unrelated: a browser extension, a Slack bridge, a cost model, a prompt library. This page is my attempt to say what they have in common, and what I still do not know.</p>
+      </header>
+
+      <section class="section" aria-labelledby="threads">
+        <div class="section-head"><h2 class="section-title" id="threads"><span class="idx">01</span>Four threads</h2></div>
+        <div class="prose prose--wide">
+          <p class="chain-note">These are editorial readings of work I have documented elsewhere on this site. They are interpretations, and I may revise them.</p>
+        </div>
+
+        <article class="thread">
+          <h3>Attention is what the agent has to spend, and what I have to protect</h3>
+          <div class="prose"><p>An agent that takes over my pointer costs me my afternoon. An agent that stalls waiting for approval costs it its own time. Both are attention problems: who gets it, and when. <a href="/projects/agentlane/">AgentLane</a> gives the agent a separate input channel so mine stays mine. <a href="/projects/pigeon/">Pigeon</a> lets it spend my attention only on questions that need it. <a href="/projects/promptdeck/">PromptDeck</a> is the smallest version: stop re-typing what I have already worked out.</p></div>
+          <p class="thread__with"><a href="/projects/agentlane/">AgentLane</a><a href="/projects/pigeon/">Pigeon</a><a href="/projects/promptdeck/">PromptDeck</a></p>
+        </article>
+
+        <article class="thread">
+          <h3>Know the cost of intelligence before it is spent</h3>
+          <div class="prose"><p>Three tools, three tenses. The <a href="/projects/openai-cost-calculator/">Cost Calculator</a> answers <em>what did that call cost?</em> with line items and sources. <a href="/projects/frugal/">Frugal</a> answers <em>what will this change cost at ten times the traffic, and should it be allowed to?</em> <a href="https://github.com/orkunkinay/vram-oracle">vram-oracle</a> answers <em>will it even fit on this GPU?</em> Each takes a question normally settled by an invoice or a crash and moves it earlier, into the place where the decision is made.</p></div>
+          <p class="thread__with"><a href="/projects/openai-cost-calculator/">Cost Calculator</a><a href="/projects/frugal/">Frugal</a><a href="https://github.com/orkunkinay/vram-oracle">vram-oracle</a></p>
+        </article>
+
+        <article class="thread">
+          <h3>Share what is valuable; partition what conflicts</h3>
+          <div class="prose"><p>The same move appears three times. AgentLane shares the browser’s <em>logins</em> and separates its <em>input</em>. <a href="https://github.com/orkunkinay/codex-session-share">codex-session-share</a> shares Codex <em>session history</em> between two accounts and keeps their <em>credentials</em> apart, with dry-run by default and a recovery manifest. Pigeon <em>joins</em> the session that holds the context instead of replacing it with a new one. In each case the useful question was not “how do I give the agent access?” but “which part of this is the thing worth sharing?”</p></div>
+          <p class="thread__with"><a href="/projects/agentlane/">AgentLane</a><a href="https://github.com/orkunkinay/codex-session-share">codex-session-share</a><a href="/projects/pigeon/">Pigeon</a></p>
+        </article>
+
+        <article class="thread">
+          <h3>Write the failures down</h3>
+          <div class="prose"><p>The AgentLane log records that a single Tab key moved window focus, which disproved an assumption. Frugal records that its own model underestimated bytes by about 96% when traffic changed regime. Pigeon lists what it has not tested. I do not do this to look careful. A claim is only useful to someone else if they can see where it stops.</p></div>
+        </article>
+
+        <article class="thread">
+          <h3>Not yet written up: the same question inside the model</h3>
+          <div class="prose"><p>My research work on <a href="/projects/speculative-decoding-routing/">workload-aware speculative decoding</a> and on <a href="/research/beyond-confidence/">decoding for diffusion language models</a> asks a version of the cost question below the API: how much computation should a given token or request get? Those pages are still being written, and I would rather leave them empty than summarise them before the evidence is ready.</p></div>
+        </article>
+      </section>
+
+      <section class="section" aria-labelledby="questions">
+        <div class="section-head"><h2 class="section-title" id="questions"><span class="idx">02</span>Open questions</h2></div>
+        <div class="prose prose--wide"><p>Questions the work raised and has not answered. None of them is a position.</p></div>
+        <ol class="qlist">
+          <li><div>Does approving an agent’s command from a phone keep a human in the loop, or only the appearance of one?<small>Raised by <a href="/projects/pigeon/">Pigeon</a> · no data yet</small></div></li>
+          <li><div>Can the boundary between a person’s workspace and an agent’s be made complete, or only made honest about where it ends?<small>Raised by <a href="/projects/agentlane/">AgentLane</a> · native dialogs and Spaces are not isolated</small></div></li>
+          <li><div>How should an estimate say that it was fitted under one traffic regime and may not survive another?<small>Raised by <a href="/projects/frugal/">Frugal</a> · a 96% underestimate on a cold-key spike</small></div></li>
+          <li><div>Does an explicit cost model change what a coding agent recommends, or only how confident it sounds?<small>Frugal · comparative trials prepared, not run</small></div></li>
+          <li><div>If a price depends on region, tier, hour and date, is there a single price at all?<small>Raised by the <a href="/projects/openai-cost-calculator/">Cost Calculator</a></small></div></li>
+          <li><div>When automated visitors impose metered costs on a site that did not invite them, who should bear them?<small>Raised by Ambleout’s bill · I do not have a view I would defend yet</small></div></li>
+          <li><div>Does learning a financial concept by experience first make it stick better than learning the term first?<small>Raised by <a href="/projects/garden-finance/">Garden Finance</a> · the experiment is designed, not run</small></div></li>
+        </ol>
+      </section>
+
+      <section class="section" aria-labelledby="instruments">
+        <div class="section-head"><h2 class="section-title" id="instruments"><span class="idx">03</span>Small instruments</h2></div>
+        <div class="prose prose--wide"><p>Not every useful thing needs a case study. Two small public repositories that belong to the threads above:</p></div>
+        <div class="prose notes-grid">
+          <div><h3><a href="https://github.com/orkunkinay/vram-oracle">vram-oracle</a></h3><p>Will this model fit in memory? Estimates weights plus KV cache for a decoder-only Hugging Face model at a given context length, batch size and dtype, from its config alone, without downloading weights. Can be run from a phone through GitHub Actions. An estimate, not a measurement.</p></div>
+          <div><h3><a href="https://github.com/orkunkinay/codex-session-share">codex-session-share</a></h3><p>Share only local Codex session history between isolated accounts, leaving credentials, config and caches separate. Dry-run by default, hash-checked merges, backups and a rollback manifest. An independent community utility, not an official OpenAI project.</p></div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer" id="site-footer"></footer>
+</body>
+</html>
