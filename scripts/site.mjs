@@ -23,7 +23,7 @@ const TYPES = {
   post: { collection: 'writing', template: 'post.html', ogtype: 'article', kind: 'writing', status: 'draft' },
 };
 
-const STATIC_PAGES = ['/', '/projects/', '/research/', '/writing/', '/archive/', '/about/', '/tags/'];
+const STATIC_PAGES = ['/', '/projects/', '/research/', '/writing/', '/archive/', '/ideas/', '/about/', '/tags/'];
 
 const escHtml = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const escXml = escHtml;

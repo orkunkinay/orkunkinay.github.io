@@ -6,7 +6,7 @@ const NAV = [
   ['Projects', '/projects/'],
   ['Research', '/research/'],
   ['Writing', '/writing/'],
-  ['Archive', '/archive/'],
+  ['Ideas', '/ideas/'],
   ['About', '/about/'],
 ];
 
@@ -52,6 +52,7 @@ export function mountShell() {
       <p>© ${new Date().getFullYear()} Orkun Kınay</p>
       <ul>
         <li><a href="/feed.xml">RSS</a></li>
+        <li><a href="/archive/">Archive</a></li>
         <li><a href="/tags/">Tags</a></li>
         <li><a href="${REPO}">Source</a></li>
       </ul>

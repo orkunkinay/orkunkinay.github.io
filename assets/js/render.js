@@ -4,7 +4,7 @@ export const esc = (s) =>
   String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 const LINK_LABELS = {
-  paper: 'Paper', devpost: 'Devpost', code: 'Code', repo: 'Repository', pypi: 'PyPI',
+  store: 'Chrome Web Store', paper: 'Paper', devpost: 'Devpost', code: 'Code', repo: 'Repository', pypi: 'PyPI',
   demo: 'Demo', slides: 'Slides', poster: 'Poster', bibtex: 'BibTeX',
 };
 
@@ -38,7 +38,8 @@ export function projectEntry(data, e, n, { feature = false } = {}) {
   return `<li class="entry${feature ? ' entry--feature' : ''}">
     <span class="entry__no">${pad(n)}</span>
     <div class="entry__body">
-      <h3 class="entry__title"><a href="${e.url}">${esc(e.title)}<span aria-hidden="true">→</span></a></h3>
+      ${e.headline ? `<p class="entry__name">${esc(e.title)}</p>` : ''}
+      <h3 class="entry__title"><a href="${e.url}">${esc(e.headline ?? e.title)}<span aria-hidden="true">→</span></a></h3>
       <p class="entry__summary">${esc(e.summary)}</p>
       ${tagList(e.tags)}
     </div>
