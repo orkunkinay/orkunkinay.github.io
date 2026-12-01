@@ -13,6 +13,7 @@ const $$ = (sel) => [...document.querySelectorAll(sel)];
 
 export async function init() {
   buildToc();
+  document.addEventListener('ecosystem:ready', buildToc);
   const needsData = document.querySelector('[data-list],[data-tags],[data-search],[data-entry],[data-interests],[data-links]');
   if (!needsData) return;
   try {

@@ -23,7 +23,7 @@ const TYPES = {
   post: { collection: 'writing', template: 'post.html', ogtype: 'article', kind: 'writing', status: 'draft' },
 };
 
-const STATIC_PAGES = ['/', '/projects/', '/research/', '/writing/', '/archive/', '/ideas/', '/about/', '/tags/'];
+const STATIC_PAGES = ['/', '/projects/', '/research/', '/writing/', '/archive/', '/ideas/', '/ecosystem/', '/about/', '/tags/'];
 
 const escHtml = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const escXml = escHtml;
@@ -112,6 +112,23 @@ function check() {
     if (!html.includes(`data-entry="${id}"`)) problems.push(`${id}: page has no matching data-entry`);
     if (!html.includes(`href="${data.site.url}/${id}/"`)) problems.push(`${id}: canonical URL does not match`);
   }
+
+
+  /* ecosystem.json: every node must resolve, every edge must use known nodes and kinds */
+  const eco = JSON.parse(readFileSync(join(root, 'data/ecosystem.json'), 'utf8'));
+  const nodeIds = new Set(eco.nodes.map((n) => n.id));
+  const layerIds = new Set(eco.layers.map((l) => l.id));
+  for (const n of eco.nodes) {
+    if (n.entry && !data.entries.some((e) => `${e.collection}/${e.slug}` === n.entry)) problems.push(`ecosystem: node ${n.id} points to missing entry ${n.entry}`);
+    if (!n.entry && !n.href) problems.push(`ecosystem: node ${n.id} needs an entry or href`);
+    for (const l of [n.layer, ...(n.also ?? [])]) if (!layerIds.has(l)) problems.push(`ecosystem: node ${n.id} has unknown layer ${l}`);
+  }
+  for (const e of eco.edges) {
+    if (!nodeIds.has(e.from) || !nodeIds.has(e.to)) problems.push(`ecosystem: edge ${e.from} -> ${e.to} uses an unknown node`);
+    if (!eco.kinds[e.kind]) problems.push(`ecosystem: edge ${e.from} -> ${e.to} has unknown kind ${e.kind}`);
+    if (e.kind === 'documented' && !e.href) problems.push(`ecosystem: documented edge ${e.from} -> ${e.to} must cite a source href`);
+  }
+  for (const l of eco.loops) if (l.steps.length !== eco.stages.length) problems.push(`ecosystem: loop ${l.id} must have ${eco.stages.length} steps`);
 
   for (const file of htmlFiles(root)) {
     const html = readFileSync(file, 'utf8');
